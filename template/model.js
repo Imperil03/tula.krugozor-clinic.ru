@@ -222,7 +222,13 @@
       check(Array.isArray(report.works), `${label}: отсутствует список работ.`);
       check(new Set((report.works || []).map(w => w.id)).size === report.works?.length, `${label}: повторные работы.`);
       for (const work of report.works || []) {
-        check(['id','title','summary','result'].every(k => typeof work[k] === 'string' && work[k].trim()), `${label}: неполная работа.`);
+        const summaryDetails = work.detailLayout === 'summary-details';
+        const required = summaryDetails ? ['id','title','summary'] : ['id','title','summary','result'];
+        if (summaryDetails) {
+          check(Array.isArray(work.sections) && work.sections.length > 0 && work.sections.every(s =>
+            typeof s?.title === 'string' && s.title.trim() && typeof s.text === 'string' && s.text.trim()), `${label}: отсутствуют подробности работы.`);
+        }
+        check(required.every(k => typeof work[k] === 'string' && work[k].trim()), `${label}: неполная работа.`);
         check(work.why === null || typeof work.why === 'string', `${label}: неверное пояснение работы.`);
         for (const section of work.sections || []) {
           const validSection = !!section && typeof section === 'object' && !Array.isArray(section);
