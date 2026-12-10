@@ -117,6 +117,9 @@
     const stats = view.stats;
     const total = stats.yandex.total;
     let caption = total ? 'Показаны текущие позиции. Для сравнения за оба месяца пока недостаточно данных.' : 'Нет запросов для сравнения.';
+    if (total && !view.before) {
+      caption = `Стартовый замер от ${dateLabel(view.after.date)}. Запросов в выборке — ${number(total)}.`;
+    }
     if (stats.yandex.comparable) {
       const periods = [view.before.date,view.after.date].map(date => M.monthLabel(date.slice(0,7),false).toLowerCase());
       const coverage = total === selectionSize ? number(total) : `${number(total)} из ${number(selectionSize)}`;
