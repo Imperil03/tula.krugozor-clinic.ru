@@ -50,6 +50,37 @@ window.REPORT_DATA = {
           ]
         },
         {
+          id: 'obnovlenie-stranic-uslug',
+          group: 'site',
+          title: 'Обновление и публикация страниц услуг',
+          summary: 'Обновили три действующие страницы и опубликовали три новые страницы услуг тульской клиники.',
+          why: null,
+          detailLayout: 'result',
+          result: 'Сохранили формулировки и порядок разделов во всех шести текстах из Word. Оформили подзаголовки, списки, таблицы, выделения и ответы на частые вопросы по шаблону сайта.',
+          sections: [
+            {
+              title: 'Обновлённые страницы',
+              links: [
+                {label: 'Приём офтальмолога', url: 'https://tula.krugozor-clinic.ru/uslugi/priem-oftalmologa/'},
+                {label: 'Приём детского офтальмолога', url: 'https://tula.krugozor-clinic.ru/uslugi/priem-detskogo-oftalmologa/'},
+                {label: 'Комплексная диагностика зрения', url: 'https://tula.krugozor-clinic.ru/uslugi/kompleksnaya-diagnostika-zreniya/'}
+              ]
+            },
+            {
+              title: 'Новые страницы',
+              links: [
+                {label: 'Подбор очков для зрения', url: 'https://tula.krugozor-clinic.ru/uslugi/podbor-ochkov/'},
+                {label: 'Подбор мягких контактных линз', url: 'https://tula.krugozor-clinic.ru/uslugi/podbor-kontaktnykh-linz/'},
+                {label: 'Аппаратное лечение зрения у детей', url: 'https://tula.krugozor-clinic.ru/uslugi/apparatnoe-lechenie-zreniya-u-detey/'}
+              ]
+            },
+            {
+              title: 'Проверка после публикации',
+              text: 'Новые страницы появились в каталоге услуг и карте сайта. В блоках цен на этих страницах показали 13 позиций действующего тульского прайса. На компьютере и телефоне проверили отображение страниц, цены, открытие формы записи и переходы по 12 ссылкам на комплексную диагностику.'
+            }
+          ]
+        },
+        {
           id: 'korrektirovka-meta-tegov',
           group: 'site',
           title: 'Корректировка мета-тегов',
