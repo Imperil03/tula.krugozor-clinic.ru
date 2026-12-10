@@ -50,26 +50,136 @@ window.REPORT_DATA = {
           summary: 'Открыли поисковым роботам доступ к файлам, которые нужны для отображения страниц.',
           why: null,
           detailLayout: 'result',
-          result: 'Новые правила разрешают обход восьми файлов стилей и скриптов и 74 изображений, найденных при аудите. Роботы могут открывать страницы новостей и отзывов с номерами. Для служебных разделов действуют отдельные запреты, а для рекламных меток добавили правила Яндекса.',
+          result: 'Открыли обход восьми файлов стилей и скриптов и 74 изображений из аудита. Поисковые роботы могут загрузить эти файлы при обработке страниц клиники. Правила также разрешают обход страниц новостей и отзывов с номерами.',
           sections: [
             {
-              title: 'Фрагменты правил обхода',
+              title: 'Почему старые правила мешали обходу',
+              text: 'Старое разрешение с символом $ действовало только на адреса, которые заканчивались на .css или .js. Сайт добавляет к файлам номер версии, например popup.min.css?170927442820774. Такой адрес не подходил под разрешение и попадал под запрет для каталога /bitrix/. Робот мог получить страницу услуги без части файлов, нужных для её отображения.'
+            },
+            {
+              title: 'Полный robots.txt',
               codeComparison: {
+                compact: true,
                 before: [
-                  'Allow: /*.css$',
-                  'Allow: /*.js$',
-                  'Disallow: /bitrix/',
-                  'Disallow: *?*'
+                  "User-agent: *",
+                  "Allow: /*.css$",
+                  "Allow: /*.js$",
+                  "Allow: /*.jpe?g$",
+                  "Allow: /*.png$",
+                  "Allow: /*.gif$",
+                  "Allow: /*.webp$",
+                  "Allow: /*.svg$",
+                  "Allow: /*.pdf$     ",
+                  "Allow: /*.PDF$",
+                  "Allow: *?PAGEN*",
+                  "Disallow: /*politika-konfidenczialnosti/",
+                  "Disallow: /*index.php$",
+                  "Disallow: /bitrix/",
+                  "Disallow: /auth/",
+                  "Disallow: /personal/",
+                  "Disallow: */*search",
+                  "Disallow: /*/slide_show/",
+                  "Disallow: /*/gallery/*order=*",
+                  "Disallow: /*print",
+                  "Disallow: /*register=",
+                  "Disallow: /*forgot_password=",
+                  "Disallow: /*change_password=",
+                  "Disallow: /*login=",
+                  "Disallow: /*logout=",
+                  "Disallow: /*auth=",
+                  "Disallow: /*?action=",
+                  "Disallow: /*action=ADD_TO_COMPARE_LIST",
+                  "Disallow: /*action=DELETE_FROM_COMPARE_LIST",
+                  "Disallow: /*action=ADD2BASKET",
+                  "Disallow: /*action=BUY",
+                  "Disallow: /*bitrix_*=",
+                  "Disallow: /*backurl=*",
+                  "Disallow: /*back_url*",
+                  "Disallow: /*COURSE_ID=",
+                  "Disallow: /*?COURSE_ID=",
+                  "Disallow: /*PAGE_NAME=user_post",
+                  "Disallow: /*PAGE_NAME=detail_slide_show",
+                  "Disallow: /*PAGE_NAME=search",
+                  "Disallow: /*SHOWALL",
+                  "Disallow: /*show_all=",
+                  "Disallow: *?*",
+                  "",
+                  "",
+                  "Sitemap: https://tula.krugozor-clinic.ru/sitemap.xml"
                 ].join('\n'),
                 after: [
-                  'Disallow: /bitrix/',
-                  'Allow: /bitrix/*.css$',
-                  'Allow: /bitrix/*.css?',
-                  'Allow: /bitrix/*.js$',
-                  'Allow: /bitrix/*.js?'
+                  "User-agent: *",
+                  "Disallow: /*politika-konfidenczialnosti/",
+                  "Disallow: /*index.php$",
+                  "Disallow: /bitrix/",
+                  "Disallow: /auth/",
+                  "Disallow: /personal/",
+                  "Disallow: /*/slide_show/",
+                  "Disallow: /*/gallery/*order=*",
+                  "Disallow: /*print",
+                  "Disallow: /*register=",
+                  "Disallow: /*forgot_password=",
+                  "Disallow: /*change_password=",
+                  "Disallow: /*login=",
+                  "Disallow: /*logout=",
+                  "Disallow: /*auth=",
+                  "Disallow: /*bitrix_*=",
+                  "Disallow: /*backurl=*",
+                  "Disallow: /*back_url*",
+                  "Disallow: /*COURSE_ID=",
+                  "Disallow: /*?COURSE_ID=",
+                  "Disallow: /*PAGE_NAME=user_post",
+                  "Disallow: /*PAGE_NAME=detail_slide_show",
+                  "Disallow: /*PAGE_NAME=search",
+                  "Disallow: /*SHOWALL",
+                  "Disallow: /*show_all=",
+                  "Disallow: /search/",
+                  "Disallow: /*?action=",
+                  "Disallow: /*&action=",
+                  "Allow: /bitrix/*.css$",
+                  "Allow: /bitrix/*.css?",
+                  "Allow: /bitrix/*.js$",
+                  "Allow: /bitrix/*.js?",
+                  "Allow: /bitrix/*.jpg$",
+                  "Allow: /bitrix/*.jpg?",
+                  "Allow: /bitrix/*.jpeg$",
+                  "Allow: /bitrix/*.jpeg?",
+                  "Allow: /bitrix/*.png$",
+                  "Allow: /bitrix/*.png?",
+                  "Allow: /bitrix/*.gif$",
+                  "Allow: /bitrix/*.gif?",
+                  "Allow: /bitrix/*.webp$",
+                  "Allow: /bitrix/*.webp?",
+                  "Allow: /bitrix/*.svg$",
+                  "Allow: /bitrix/*.svg?",
+                  "Allow: /bitrix/*.woff$",
+                  "Allow: /bitrix/*.woff?",
+                  "Allow: /bitrix/*.woff2$",
+                  "Allow: /bitrix/*.woff2?",
+                  "Allow: /bitrix/*.ttf$",
+                  "Allow: /bitrix/*.ttf?",
+                  "",
+                  "Clean-param: utm_source&utm_medium&utm_campaign&utm_content&utm_term&utm_id&utm_referrer&utm_device&utm_region&utm_placement&utm_creative",
+                  "Clean-param: yclid&ysclid&yrclid&gclid&dclid&fbclid&gbraid&wbraid",
+                  "Clean-param: _openstat&openstat&roistat&roistat_visit",
+                  "",
+                  "Sitemap: https://tula.krugozor-clinic.ru/sitemap.xml",
+                  ""
                 ].join('\n')
               },
               links: [{label: 'Открыть действующий robots.txt', url: 'https://tula.krugozor-clinic.ru/robots.txt'}]
+            },
+            {
+              title: 'Что дают новые правила',
+              bullets: [
+                'Роботы могут загрузить файлы оформления, скрипты, изображения и шрифты как по обычным адресам, так и с номером версии. Это помогает корректно обработать страницы, в том числе карточки услуг.',
+                'Общий запрет на адреса с параметрами заменили правилами для служебных адресов. Например, робот может пройти на вторую страницу новостей и найти ещё три публикации, которых нет на первой странице.',
+                'Добавили Clean-param для рекламных меток. Например, Яндекс может объединить страницу услуги с её копией по адресу с меткой utm_source. Параметр с номером страницы продолжает указывать на отдельную страницу.'
+              ],
+              links: [
+                {label: 'Вторая страница новостей', url: 'https://tula.krugozor-clinic.ru/o-klinike/novosti/?PAGEN_1=2'},
+                {label: 'Правила обработки рекламных меток в Яндексе', url: 'https://yandex.ru/support/webmaster/ru/robot-workings/clean-param'}
+              ]
             }
           ]
         },
@@ -80,7 +190,7 @@ window.REPORT_DATA = {
           summary: 'Обновили карту сайта, убрали битую ссылку из акции и уточнили заголовки и описания страниц.',
           why: null,
           detailLayout: 'result',
-          result: 'В карту сайта добавили две статьи и действующую акцию. Исключили адрес политики конфиденциальности, закрытый для обхода. В обновлённой карте 85 адресов.',
+          result: 'В карту сайта добавили две статьи и действующую акцию. Раньше поисковики могли найти их по внутренним ссылкам, а теперь эти страницы указаны и в списке адресов для обхода. Политику конфиденциальности, закрытую для обхода, исключили из карты. Все 85 адресов в обновлённой карте открываются и указывают поисковикам свой адрес как основной.',
           sections: [
             {
               title: 'Что ещё исправили',
@@ -95,7 +205,16 @@ window.REPORT_DATA = {
                 {label: 'Действующая акция', url: 'https://tula.krugozor-clinic.ru/akcii/v-novyy-god-bez-razmytykh-planov/'},
                 {label: 'Партнеры', url: 'https://tula.krugozor-clinic.ru/o-klinike/partnery/'},
                 {label: 'Статья о детском зрении', url: 'https://tula.krugozor-clinic.ru/blog/zrenie-detey-problemy-i-ikh-resheniya/'},
+                {label: 'Статья о растворе для линз', url: 'https://tula.krugozor-clinic.ru/blog/zachem-nuzhen-rastvor-dlya-kontaktnykh-linz/'},
                 {label: 'Слово учредителя', url: 'https://tula.krugozor-clinic.ru/o-klinike/slovo-uchreditelya/'}
+              ]
+            },
+            {
+              title: 'Разметка отзывов',
+              text: 'Сайт передавал Google оценки пациентов о самой клинике. По правилам Google такие отзывы на сайте клиники не подходят для показа звёзд в поиске. Убрали разметку оценок и проверили, что посетителям доступны тексты отзывов, видео и переходы между страницами.',
+              links: [
+                {label: 'Отзывы о клинике', url: 'https://tula.krugozor-clinic.ru/otzyvy/'},
+                {label: 'Правила Google для разметки отзывов', url: 'https://developers.google.com/search/docs/appearance/structured-data/review-snippet'}
               ]
             }
           ]

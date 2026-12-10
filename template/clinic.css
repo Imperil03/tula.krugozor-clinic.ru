@@ -244,6 +244,10 @@
 .work-code-comparison code {
   font: inherit;
 }
+.work-code-comparison--compact pre {
+  font-size: .75rem;
+  line-height: 1.45;
+}
 @media (max-width: 650px) {
   .work-evidence-table {
     display: block;
