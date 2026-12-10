@@ -1,0 +1,72 @@
+window.REPORT_DATA = {
+  project: {
+    id: 'tula',
+    name: 'Кругозор',
+    website: 'https://tula.krugozor-clinic.ru/',
+    currentMonth: '2026-12'
+  },
+  reports: [
+    {
+      projectId: 'tula',
+      month: '2026-12',
+      status: 'in_progress',
+      resultLayout: 'monthly',
+      intro: [
+        '**10 декабря главная страница клиники была первой в Яндексе и Google по запросу «Кругозор Тула».** В первом замере один запрос по названию клиники. Позиции проверены для смартфонов в Туле.'
+      ],
+      conclusions: [],
+      rankings: {
+        defaultCohort: 'all',
+        cohorts: [{id: 'all', label: 'Все запросы', keywordIds: ['brand-krugozor-tula']}],
+        after: {
+          date: '2026-12-10',
+          region: 'Тула',
+          device: 'mobile',
+          sourceKey: 'xmlstock',
+          engines: {
+            yandex: {searcher: 0, regionId: 15, checkedAt: '2026-12-10', language: 'ru', depth: 10},
+            google: {searcher: 1, regionId: 1012060, checkedAt: '2026-12-10', language: 'ru', depth: 10}
+          },
+          rows: [
+            {
+              id: 'brand-krugozor-tula',
+              query: 'Кругозор Тула',
+              direction: 'По названию клиники',
+              yandex: 1,
+              google: 1,
+              observations: {
+                yandex: {status: 'found', url: 'https://tula.krugozor-clinic.ru/', source: 'XMLStock'},
+                google: {status: 'found', url: 'https://tula.krugozor-clinic.ru/', source: 'XMLStock'}
+              }
+            }
+          ]
+        }
+      },
+      works: [
+        {
+          id: 'proverka-stranic',
+          group: 'analysis',
+          title: 'Проверка страниц из карты сайта',
+          summary: 'Проверили все 83 адреса. На главной обнаружили упоминание Москвы, а на странице «Слово учредителя» — ошибку в разметке заголовка.',
+          why: null,
+          detailLayout: 'result',
+          result: 'В карте сайта указаны 83 страницы тульской клиники. При первом обходе открылись 82. Страница «Правовая информация» вернула ошибку сервера, при двух повторных проверках она открылась. Все 83 страницы указывают поисковикам свой адрес как основной.',
+          sections: [
+            {
+              title: 'Что требует правки',
+              bullets: [
+                'В описании на главной тульскую клинику называют одной из клиник Москвы. Читателю трудно понять, к какому филиалу относится этот текст.',
+                'На странице «Слово учредителя» заголовок виден, но в коде оформлен как обычный текст. Разметка H1 поможет поисковикам и программам чтения с экрана распознать его как основной заголовок страницы.'
+              ],
+              links: [
+                {label: 'Главная страница клиники', url: 'https://tula.krugozor-clinic.ru/'},
+                {label: 'Слово учредителя', url: 'https://tula.krugozor-clinic.ru/o-klinike/slovo-uchreditelya/'},
+                {label: 'Правовая информация', url: 'https://tula.krugozor-clinic.ru/o-klinike/pravovaya-informacziya/'}
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+};
