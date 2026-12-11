@@ -668,7 +668,7 @@ window.REPORT_DATA = {
               attachments: [
                 {
                   label: 'Скачать технический аудит (Excel)',
-                  url: 'evidence/2026-12/seo-audit.xlsx?v=942cddedb9fc',
+                  url: 'evidence/2026-12/seo-audit.xlsx',
                   download: 'Кругозор Тула — SEO-аудит.xlsx'
                 }
               ]
