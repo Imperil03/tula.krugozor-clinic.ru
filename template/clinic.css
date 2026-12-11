@@ -248,6 +248,21 @@
   font-size: .75rem;
   line-height: 1.45;
 }
+.editorial-details > .detail-section:first-of-type {
+  margin-top: 0;
+}
+.editorial-details .detail-section h4 {
+  margin: 0 0 12px;
+  font-size: var(--body-size);
+  line-height: 1.45;
+  font-weight: 700;
+}
+.editorial-details .detail-section > p + ul,
+.editorial-details .detail-section > ul + p,
+.editorial-details .detail-section > p + .table-scroll,
+.editorial-details .detail-section > .table-scroll + p {
+  margin-top: 12px;
+}
 @media (max-width: 650px) {
   .work-evidence-table {
     display: block;

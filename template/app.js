@@ -413,8 +413,8 @@
     const compact = example.compact === true ? ' work-code-comparison--compact' : '';
     return `<div class="work-code-comparison${compact}">${side('Было', example.before)}${side('Стало', example.after)}</div>`;
   }
-  function sectionHTML(section) {
-    return `<section class="detail-section">${section.title?.trim() ? `<h3>${esc(section.title)}</h3>` : ''}${section.attachments?.length ? `<ul class="detail-links work-attachments">${section.attachments.map(file => `<li>${linkHTML(file)}</li>`).join('')}</ul>` : ''}${detailParagraphsHTML(section.text)}${codeComparisonHTML(section.codeComparison)}${section.bullets?.length ? `<ul>${section.bullets.map(b => `<li>${strongHTML(b)}</li>`).join('')}</ul>` : ''}${section.table ? tableHTML({...section.table,label:section.table.label || section.title || 'Таблица'},true) : ''}${detailParagraphsHTML(section.afterText)}${section.links?.length ? `<ul class="detail-links">${section.links.map(l => `<li>${linkHTML(l)}</li>`).join('')}</ul>` : ''}</section>`;
+  function sectionHTML(section, heading = 'h3') {
+    return `<section class="detail-section">${section.title?.trim() ? `<${heading}>${esc(section.title)}</${heading}>` : ''}${section.attachments?.length ? `<ul class="detail-links work-attachments">${section.attachments.map(file => `<li>${linkHTML(file)}</li>`).join('')}</ul>` : ''}${detailParagraphsHTML(section.text)}${codeComparisonHTML(section.codeComparison)}${section.bullets?.length ? `<ul>${section.bullets.map(b => `<li>${strongHTML(b)}</li>`).join('')}</ul>` : ''}${section.table ? tableHTML({...section.table,label:section.table.label || section.title || 'Таблица'},true) : ''}${detailParagraphsHTML(section.afterText)}${section.links?.length ? `<ul class="detail-links">${section.links.map(l => `<li>${linkHTML(l)}</li>`).join('')}</ul>` : ''}</section>`;
   }
   function renderDetail() {
     const work = state.tab === 'works' && report.works.find(w => w.id === state.detail);
@@ -426,12 +426,18 @@
     }
     if (key === currentDetail && dialog.open) return;
     dialog.dataset.reportView = 'works'; $('detail-title').textContent = work.title; $('detail-meta').hidden = true;
-    const sections = (work.sections || []).map(sectionHTML).join('');
+    const editorial = work.detailLayout === 'editorial';
+    const sections = (work.sections || []).map(section => sectionHTML(section, editorial ? 'h4' : 'h3')).join('');
     const summaryDetails = work.detailLayout === 'summary-details';
-    const brief = summaryDetails || work.detailLayout === 'summary-result';
+    const brief = editorial || summaryDetails || work.detailLayout === 'summary-result';
     const intro = brief ? `<section class="detail-section"><h3>Краткое описание</h3>${detailParagraphsHTML(work.summary)}</section>` : '';
     const resultHeading = summaryDetails ? 'Подробнее' : (brief || work.detailLayout === 'result' ? 'Результат' : 'Что сделали');
-    $('detail-body').innerHTML = `${intro}<section class="actual-result"><h3>${resultHeading}</h3>${detailParagraphsHTML(work.result)}${work.resultBullets?.length ? `<ul class="result-bullets">${work.resultBullets.map(b => `<li>${strongHTML(b)}</li>`).join('')}</ul>` : ''}${sections}${(work.evidence || []).map(evidenceHTML).join('')}</section>`;
+    const evidence = (work.evidence || []).map(evidenceHTML).join('');
+    if (editorial) {
+      $('detail-body').innerHTML = `${intro}<section class="actual-result editorial-details"><h3>Подробнее</h3>${sections}</section><section class="actual-result"><h3>Результат</h3>${detailParagraphsHTML(work.result)}${evidence}</section>`;
+    } else {
+      $('detail-body').innerHTML = `${intro}<section class="actual-result"><h3>${resultHeading}</h3>${detailParagraphsHTML(work.result)}${work.resultBullets?.length ? `<ul class="result-bullets">${work.resultBullets.map(b => `<li>${strongHTML(b)}</li>`).join('')}</ul>` : ''}${sections}${evidence}</section>`;
+    }
     if (!dialog.open) { dialog.showModal(); document.body.classList.add('dialog-open'); }
     $('detail-body').scrollTop = 0; $('close-detail').focus({preventScroll:true}); currentDetail = key;
   }
