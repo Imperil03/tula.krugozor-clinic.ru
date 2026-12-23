@@ -12,12 +12,78 @@ window.REPORT_DATA = {
       status: 'in_progress',
       resultLayout: 'monthly',
       intro: [
-        "**10 декабря зафиксировали стартовые позиции по 254 запросам на смартфонах в Туле.** В Яндексе сайт вошёл в топ-10 по 147 запросам, в Google — по 130 запросам.",
-        "Topvisor проверил первые 30 результатов в Google и в живой выдаче Яндекса (SERP). Число 101 в таблице означает «за пределами топ-30».",
-        "В отдельном замере XMLStock по названию клиники «Кругозор Тула» главная страница была первой в Яндексе и Google."
+        "**С 10 по 23 декабря число запросов в топ-10 выросло со 176 до 194 из 254 (+10,2%).** Учитываем попадание в первую десятку хотя бы в одной поисковой системе. Если сайт попал в десятку и в Яндексе, и в Google, запрос учитываем один раз.",
+        "В Яндексе число запросов в первой тройке выросло с 42 до 76, в Google — с 57 до 67. По запросу «аппаратное лечение зрения цена» сайт поднялся с 5-го места на 1-е в Яндексе и с 23-го на 2-е в Google.",
+        "Топвизор отслеживает позиции сайта в Туле с 10 декабря. Оба замера проведены на смартфонах по одному списку запросов."
       ],
       conclusions: [],
-      rankings: tulaStartRankings20261210(),
+      rankings: tulaRankings20261223(),
+      traffic: {
+        "visits": 431,
+        "previousVisits": 427,
+        "period": {
+          "from": "2026-12-01",
+          "to": "2026-12-22"
+        },
+        "comparisonPeriod": {
+          "from": "2026-11-01",
+          "to": "2026-11-22"
+        },
+        "daily": {
+          "current": [
+            21,
+            35,
+            19,
+            14,
+            12,
+            15,
+            24,
+            20,
+            26,
+            29,
+            20,
+            14,
+            15,
+            44,
+            13,
+            11,
+            19,
+            19,
+            12,
+            10,
+            19,
+            20
+          ],
+          "previous": [
+            6,
+            19,
+            33,
+            19,
+            28,
+            21,
+            11,
+            16,
+            26,
+            21,
+            25,
+            16,
+            19,
+            9,
+            19,
+            17,
+            26,
+            21,
+            28,
+            24,
+            11,
+            12
+          ]
+        },
+        "source": "Яндекс Метрика",
+        "counterId": 95087167,
+        "channel": "organic",
+        "note": "За первые две недели декабря из поиска пришло 308 визитов против 269 в ноябре. К 22-му числу разница сократилась до четырёх визитов."
+      },
       works: [
         {
           "id": "semanticheskoe-yadro-tula",
@@ -746,7 +812,7 @@ window.REPORT_DATA = {
   ]
 };
 
-function tulaStartRankings20261210() {
+function tulaRankings20261223() {
   const snapshot = {
     "date": "2026-12-10",
     "region": "Тула",
@@ -5664,10 +5730,4477 @@ function tulaStartRankings20261210() {
       }
     ]
   };
+  const latest = [
+    {
+      "id": "867424650",
+      "yandex": 13,
+      "google": 15,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/",
+          "xmlstock": {
+            "source": "XMLStock Google XML",
+            "checkedAt": "2026-12-23",
+            "depth": 7,
+            "regionCode": 1012060,
+            "device": "mobile",
+            "status": "incomplete"
+          }
+        }
+      }
+    },
+    {
+      "id": "27668113",
+      "yandex": 5,
+      "google": 5,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/ceny/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/"
+        }
+      }
+    },
+    {
+      "id": "21961079",
+      "yandex": 5,
+      "google": 5,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/"
+        }
+      }
+    },
+    {
+      "id": "1093898376",
+      "yandex": null,
+      "google": 16,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "not_found",
+          "xmlstock": {
+            "source": "XMLStock Yandex Live",
+            "checkedAt": "2026-12-23",
+            "depth": 10,
+            "regionCode": 15,
+            "device": "mobile",
+            "status": "not_found"
+          }
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/kontakty/",
+          "xmlstock": {
+            "source": "XMLStock Google XML",
+            "checkedAt": "2026-12-23",
+            "depth": 10,
+            "regionCode": 1012060,
+            "device": "mobile",
+            "status": "found",
+            "position": 5,
+            "url": "https://tula.krugozor-clinic.ru/"
+          }
+        }
+      }
+    },
+    {
+      "id": "564098548",
+      "yandex": 8,
+      "google": 4,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/ceny/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/"
+        }
+      }
+    },
+    {
+      "id": "39003238",
+      "yandex": 6,
+      "google": 4,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/"
+        }
+      }
+    },
+    {
+      "id": "21961086",
+      "yandex": 6,
+      "google": 4,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/ceny/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/"
+        }
+      }
+    },
+    {
+      "id": "894564137",
+      "yandex": 7,
+      "google": 3,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/ceny/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/"
+        }
+      }
+    },
+    {
+      "id": "27668103",
+      "yandex": 12,
+      "google": 9,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/vrachi/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/"
+        }
+      }
+    },
+    {
+      "id": "338853",
+      "yandex": 3,
+      "google": 4,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/ceny/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/priem-oftalmologa/"
+        }
+      }
+    },
+    {
+      "id": "252039",
+      "yandex": 8,
+      "google": null,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/priem-oftalmologa/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "not_found",
+          "xmlstock": {
+            "source": "XMLStock Google XML",
+            "checkedAt": "2026-12-23",
+            "depth": 10,
+            "regionCode": 1012060,
+            "device": "mobile",
+            "status": "not_found"
+          }
+        }
+      }
+    },
+    {
+      "id": "564097835",
+      "yandex": 9,
+      "google": 6,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/vrachi/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/"
+        }
+      }
+    },
+    {
+      "id": "187618260",
+      "yandex": 15,
+      "google": 11,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/vrachi/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/"
+        }
+      }
+    },
+    {
+      "id": "7700342",
+      "yandex": 17,
+      "google": 10,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/priem-oftalmologa/"
+        }
+      }
+    },
+    {
+      "id": "652199723",
+      "yandex": 11,
+      "google": 8,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/vrachi/",
+          "xmlstock": {
+            "source": "XMLStock Yandex Live",
+            "checkedAt": "2026-12-23",
+            "depth": 10,
+            "regionCode": 15,
+            "device": "mobile",
+            "status": "not_found"
+          }
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/"
+        }
+      }
+    },
+    {
+      "id": "1093898377",
+      "yandex": 15,
+      "google": 10,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/"
+        }
+      }
+    },
+    {
+      "id": "101960341",
+      "yandex": 11,
+      "google": 8,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/priem-oftalmologa/",
+          "xmlstock": {
+            "source": "XMLStock Yandex Live",
+            "checkedAt": "2026-12-23",
+            "depth": 10,
+            "regionCode": 15,
+            "device": "mobile",
+            "status": "not_found"
+          }
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/"
+        }
+      }
+    },
+    {
+      "id": "119946360",
+      "yandex": 16,
+      "google": 9,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/ceny/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/priem-oftalmologa/"
+        }
+      }
+    },
+    {
+      "id": "486575317",
+      "yandex": 16,
+      "google": 8,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/priem-oftalmologa/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/"
+        }
+      }
+    },
+    {
+      "id": "32550",
+      "yandex": 5,
+      "google": null,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/priem-oftalmologa/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "not_found"
+        }
+      }
+    },
+    {
+      "id": "27449",
+      "yandex": 7,
+      "google": 4,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/priem-oftalmologa/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/priem-oftalmologa/"
+        }
+      }
+    },
+    {
+      "id": "1093898378",
+      "yandex": 7,
+      "google": 7,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/priem-oftalmologa/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/"
+        }
+      }
+    },
+    {
+      "id": "1093898379",
+      "yandex": 7,
+      "google": 8,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/priem-oftalmologa/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/"
+        }
+      }
+    },
+    {
+      "id": "495574",
+      "yandex": 2,
+      "google": 2,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/kompleksnaya-diagnostika-zreniya/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/priem-oftalmologa/"
+        }
+      }
+    },
+    {
+      "id": "894564135",
+      "yandex": 12,
+      "google": 10,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/vrachi/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/"
+        }
+      }
+    },
+    {
+      "id": "1075763819",
+      "yandex": 8,
+      "google": 9,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/priem-oftalmologa/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/vrachi/"
+        }
+      }
+    },
+    {
+      "id": "899843241",
+      "yandex": 3,
+      "google": 13,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/ceny/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/priem-oftalmologa/"
+        }
+      }
+    },
+    {
+      "id": "510043",
+      "yandex": 9,
+      "google": null,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/priem-oftalmologa/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "not_found",
+          "xmlstock": {
+            "source": "XMLStock Google XML",
+            "checkedAt": "2026-12-23",
+            "depth": 10,
+            "regionCode": 1012060,
+            "device": "mobile",
+            "status": "not_found"
+          }
+        }
+      }
+    },
+    {
+      "id": "27448",
+      "yandex": 6,
+      "google": 4,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/priem-oftalmologa/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/priem-oftalmologa/"
+        }
+      }
+    },
+    {
+      "id": "251902",
+      "yandex": 9,
+      "google": 15,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/priem-oftalmologa/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/"
+        }
+      }
+    },
+    {
+      "id": "7700136",
+      "yandex": 8,
+      "google": null,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/ceny/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "not_found",
+          "xmlstock": {
+            "source": "XMLStock Google XML",
+            "checkedAt": "2026-12-23",
+            "depth": 9,
+            "regionCode": 1012060,
+            "device": "mobile",
+            "status": "incomplete"
+          }
+        }
+      }
+    },
+    {
+      "id": "252034",
+      "yandex": 7,
+      "google": null,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/priem-oftalmologa/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "not_found"
+        }
+      }
+    },
+    {
+      "id": "653536",
+      "yandex": 7,
+      "google": null,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/ceny/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "not_found"
+        }
+      }
+    },
+    {
+      "id": "730326003",
+      "yandex": 10,
+      "google": null,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/ceny/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "not_found"
+        }
+      }
+    },
+    {
+      "id": "560567",
+      "yandex": 7,
+      "google": 6,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/ceny/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/ceny/"
+        }
+      }
+    },
+    {
+      "id": "1093898380",
+      "yandex": 12,
+      "google": 11,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/priem-oftalmologa/",
+          "xmlstock": {
+            "source": "XMLStock Yandex Live",
+            "checkedAt": "2026-12-23",
+            "depth": 10,
+            "regionCode": 15,
+            "device": "mobile",
+            "status": "found",
+            "position": 10,
+            "url": "https://tula.krugozor-clinic.ru/"
+          }
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/",
+          "xmlstock": {
+            "source": "XMLStock Google XML",
+            "checkedAt": "2026-12-23",
+            "depth": 10,
+            "regionCode": 1012060,
+            "device": "mobile",
+            "status": "found",
+            "position": 10,
+            "url": "https://tula.krugozor-clinic.ru/"
+          }
+        }
+      }
+    },
+    {
+      "id": "27355",
+      "yandex": 2,
+      "google": 2,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/priem-oftalmologa/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/priem-oftalmologa/"
+        }
+      }
+    },
+    {
+      "id": "531648",
+      "yandex": 8,
+      "google": 6,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/ceny/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/ceny/"
+        }
+      }
+    },
+    {
+      "id": "37905333",
+      "yandex": 6,
+      "google": null,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/ceny/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "not_found"
+        }
+      }
+    },
+    {
+      "id": "1093898381",
+      "yandex": 17,
+      "google": 8,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/ceny/",
+          "xmlstock": {
+            "source": "XMLStock Yandex Live",
+            "checkedAt": "2026-12-23",
+            "depth": 10,
+            "regionCode": 15,
+            "device": "mobile",
+            "status": "found",
+            "position": 10,
+            "url": "https://tula.krugozor-clinic.ru/"
+          }
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/priem-oftalmologa/"
+        }
+      }
+    },
+    {
+      "id": "27668129",
+      "yandex": 5,
+      "google": 7,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/priem-detskogo-oftalmologa/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/priem-detskogo-oftalmologa/"
+        }
+      }
+    },
+    {
+      "id": "119946748",
+      "yandex": 8,
+      "google": 7,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/priem-detskogo-oftalmologa/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/priem-detskogo-oftalmologa/"
+        }
+      }
+    },
+    {
+      "id": "32833",
+      "yandex": 2,
+      "google": 5,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/priem-detskogo-oftalmologa/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/priem-detskogo-oftalmologa/"
+        }
+      }
+    },
+    {
+      "id": "1372713",
+      "yandex": 3,
+      "google": 4,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/priem-detskogo-oftalmologa/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/priem-detskogo-oftalmologa/"
+        }
+      }
+    },
+    {
+      "id": "1601115",
+      "yandex": 3,
+      "google": 3,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/priem-detskogo-oftalmologa/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/priem-detskogo-oftalmologa/"
+        }
+      }
+    },
+    {
+      "id": "984564441",
+      "yandex": 10,
+      "google": 7,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/priem-detskogo-oftalmologa/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/priem-detskogo-oftalmologa/"
+        }
+      }
+    },
+    {
+      "id": "7700789",
+      "yandex": 9,
+      "google": 17,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/priem-detskogo-oftalmologa/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/",
+          "xmlstock": {
+            "source": "XMLStock Google XML",
+            "checkedAt": "2026-12-23",
+            "depth": 10,
+            "regionCode": 1012060,
+            "device": "mobile",
+            "status": "found",
+            "position": 4,
+            "url": "https://tula.krugozor-clinic.ru/uslugi/priem-detskogo-oftalmologa/"
+          }
+        }
+      }
+    },
+    {
+      "id": "7255996",
+      "yandex": 5,
+      "google": 4,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/priem-detskogo-oftalmologa/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/priem-detskogo-oftalmologa/"
+        }
+      }
+    },
+    {
+      "id": "111478185",
+      "yandex": 6,
+      "google": 4,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/priem-detskogo-oftalmologa/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/priem-detskogo-oftalmologa/"
+        }
+      }
+    },
+    {
+      "id": "6732926",
+      "yandex": 3,
+      "google": 6,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/priem-detskogo-oftalmologa/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/priem-detskogo-oftalmologa/"
+        }
+      }
+    },
+    {
+      "id": "564446",
+      "yandex": 5,
+      "google": 2,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/priem-detskogo-oftalmologa/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/priem-detskogo-oftalmologa/"
+        }
+      }
+    },
+    {
+      "id": "47688849",
+      "yandex": 4,
+      "google": 18,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/priem-detskogo-oftalmologa/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/",
+          "xmlstock": {
+            "source": "XMLStock Google XML",
+            "checkedAt": "2026-12-23",
+            "depth": 10,
+            "regionCode": 1012060,
+            "device": "mobile",
+            "status": "found",
+            "position": 5,
+            "url": "https://tula.krugozor-clinic.ru/uslugi/priem-detskogo-oftalmologa/"
+          }
+        }
+      }
+    },
+    {
+      "id": "191409009",
+      "yandex": 3,
+      "google": 5,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/priem-detskogo-oftalmologa/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/priem-detskogo-oftalmologa/"
+        }
+      }
+    },
+    {
+      "id": "9224645",
+      "yandex": 5,
+      "google": 6,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/priem-detskogo-oftalmologa/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/priem-detskogo-oftalmologa/"
+        }
+      }
+    },
+    {
+      "id": "27499026",
+      "yandex": 2,
+      "google": 1,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/priem-detskogo-oftalmologa/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/priem-detskogo-oftalmologa/"
+        }
+      }
+    },
+    {
+      "id": "564620",
+      "yandex": 2,
+      "google": 1,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/priem-detskogo-oftalmologa/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/priem-detskogo-oftalmologa/"
+        }
+      }
+    },
+    {
+      "id": "12965734",
+      "yandex": 7,
+      "google": 11,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/priem-detskogo-oftalmologa/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/priem-detskogo-oftalmologa/"
+        }
+      }
+    },
+    {
+      "id": "2823",
+      "yandex": 3,
+      "google": null,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/priem-detskogo-oftalmologa/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "not_found",
+          "xmlstock": {
+            "source": "XMLStock Google XML",
+            "checkedAt": "2026-12-23",
+            "depth": 9,
+            "regionCode": 1012060,
+            "device": "mobile",
+            "status": "incomplete"
+          }
+        }
+      }
+    },
+    {
+      "id": "560491",
+      "yandex": 3,
+      "google": 2,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/priem-detskogo-oftalmologa/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/priem-detskogo-oftalmologa/"
+        }
+      }
+    },
+    {
+      "id": "1093898382",
+      "yandex": null,
+      "google": 5,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "not_found",
+          "xmlstock": {
+            "source": "XMLStock Yandex Live",
+            "checkedAt": "2026-12-23",
+            "depth": 10,
+            "regionCode": 15,
+            "device": "mobile",
+            "status": "found",
+            "position": 6,
+            "url": "https://tula.krugozor-clinic.ru/uslugi/priem-detskogo-oftalmologa/"
+          }
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/priem-detskogo-oftalmologa/"
+        }
+      }
+    },
+    {
+      "id": "1093898383",
+      "yandex": 3,
+      "google": 5,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/priem-detskogo-oftalmologa/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/priem-detskogo-oftalmologa/"
+        }
+      }
+    },
+    {
+      "id": "1038510695",
+      "yandex": 6,
+      "google": 5,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/priem-detskogo-oftalmologa/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/priem-detskogo-oftalmologa/"
+        }
+      }
+    },
+    {
+      "id": "9225111",
+      "yandex": 2,
+      "google": 4,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/priem-detskogo-oftalmologa/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/priem-detskogo-oftalmologa/"
+        }
+      }
+    },
+    {
+      "id": "9225119",
+      "yandex": 5,
+      "google": null,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/priem-detskogo-oftalmologa/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "not_found",
+          "xmlstock": {
+            "source": "XMLStock Google XML",
+            "checkedAt": "2026-12-23",
+            "depth": 10,
+            "regionCode": 1012060,
+            "device": "mobile",
+            "status": "found",
+            "position": 5,
+            "url": "https://tula.krugozor-clinic.ru/uslugi/priem-detskogo-oftalmologa/"
+          }
+        }
+      }
+    },
+    {
+      "id": "874952104",
+      "yandex": 2,
+      "google": 8,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/priem-detskogo-oftalmologa/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/priem-detskogo-oftalmologa/"
+        }
+      }
+    },
+    {
+      "id": "23543161",
+      "yandex": 2,
+      "google": 6,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/priem-detskogo-oftalmologa/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/priem-detskogo-oftalmologa/"
+        }
+      }
+    },
+    {
+      "id": "7255566",
+      "yandex": 2,
+      "google": 7,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/priem-detskogo-oftalmologa/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/priem-detskogo-oftalmologa/"
+        }
+      }
+    },
+    {
+      "id": "740671052",
+      "yandex": 4,
+      "google": 7,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/kompleksnaya-diagnostika-zreniya/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/kompleksnaya-diagnostika-zreniya/"
+        }
+      }
+    },
+    {
+      "id": "32383",
+      "yandex": 1,
+      "google": 4,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/kompleksnaya-diagnostika-zreniya/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/priem-oftalmologa/"
+        }
+      }
+    },
+    {
+      "id": "9049929",
+      "yandex": 6,
+      "google": 10,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/kompleksnaya-diagnostika-zreniya/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/priem-oftalmologa/"
+        }
+      }
+    },
+    {
+      "id": "47618541",
+      "yandex": 2,
+      "google": 3,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/kompleksnaya-diagnostika-zreniya/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/kompleksnaya-diagnostika-zreniya/"
+        }
+      }
+    },
+    {
+      "id": "564443",
+      "yandex": 3,
+      "google": 7,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/kompleksnaya-diagnostika-zreniya/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/priem-oftalmologa/"
+        }
+      }
+    },
+    {
+      "id": "218814",
+      "yandex": 1,
+      "google": 6,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/kompleksnaya-diagnostika-zreniya/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/kompleksnaya-diagnostika-zreniya/"
+        }
+      }
+    },
+    {
+      "id": "733671275",
+      "yandex": 10,
+      "google": 17,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/kompleksnaya-diagnostika-zreniya/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/",
+          "xmlstock": {
+            "source": "XMLStock Google XML",
+            "checkedAt": "2026-12-23",
+            "depth": 10,
+            "regionCode": 1012060,
+            "device": "mobile",
+            "status": "found",
+            "position": 9,
+            "url": "https://tula.krugozor-clinic.ru/uslugi/priem-oftalmologa/"
+          }
+        }
+      }
+    },
+    {
+      "id": "871644429",
+      "yandex": 1,
+      "google": 3,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/kompleksnaya-diagnostika-zreniya/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/kompleksnaya-diagnostika-zreniya/"
+        }
+      }
+    },
+    {
+      "id": "9225267",
+      "yandex": 2,
+      "google": 1,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/kompleksnaya-diagnostika-zreniya/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/kompleksnaya-diagnostika-zreniya/"
+        }
+      }
+    },
+    {
+      "id": "12421369",
+      "yandex": 5,
+      "google": 11,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/kompleksnaya-diagnostika-zreniya/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/ceny/",
+          "xmlstock": {
+            "source": "XMLStock Google XML",
+            "checkedAt": "2026-12-23",
+            "depth": 10,
+            "regionCode": 1012060,
+            "device": "mobile",
+            "status": "found",
+            "position": 1,
+            "url": "https://tula.krugozor-clinic.ru/uslugi/kompleksnaya-diagnostika-zreniya/"
+          }
+        }
+      }
+    },
+    {
+      "id": "47150376",
+      "yandex": 1,
+      "google": 3,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/kompleksnaya-diagnostika-zreniya/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/kompleksnaya-diagnostika-zreniya/"
+        }
+      }
+    },
+    {
+      "id": "897326608",
+      "yandex": 2,
+      "google": 2,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/kompleksnaya-diagnostika-zreniya/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/kompleksnaya-diagnostika-zreniya/"
+        }
+      }
+    },
+    {
+      "id": "871644430",
+      "yandex": 2,
+      "google": 6,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/kompleksnaya-diagnostika-zreniya/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/kompleksnaya-diagnostika-zreniya/"
+        }
+      }
+    },
+    {
+      "id": "946400126",
+      "yandex": 2,
+      "google": 3,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/kompleksnaya-diagnostika-zreniya/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/kompleksnaya-diagnostika-zreniya/"
+        }
+      }
+    },
+    {
+      "id": "435408918",
+      "yandex": 1,
+      "google": 2,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/kompleksnaya-diagnostika-zreniya/"
+        }
+      }
+    },
+    {
+      "id": "9995526",
+      "yandex": 4,
+      "google": null,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/lechenie-blizorukosti/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "not_found"
+        }
+      }
+    },
+    {
+      "id": "18775260",
+      "yandex": 2,
+      "google": null,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/lechenie-blizorukosti/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "not_found"
+        }
+      }
+    },
+    {
+      "id": "1093898384",
+      "yandex": 1,
+      "google": 4,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/lechenie-blizorukosti/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/lechenie-blizorukosti/"
+        }
+      }
+    },
+    {
+      "id": "5125193",
+      "yandex": 11,
+      "google": null,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/lechenie-blizorukosti/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "not_found"
+        }
+      }
+    },
+    {
+      "id": "135877",
+      "yandex": null,
+      "google": null,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "not_found"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "not_found"
+        }
+      }
+    },
+    {
+      "id": "402726",
+      "yandex": 5,
+      "google": null,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/lechenie-blizorukosti/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "not_found"
+        }
+      }
+    },
+    {
+      "id": "714659665",
+      "yandex": null,
+      "google": null,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "not_found"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "not_found"
+        }
+      }
+    },
+    {
+      "id": "1093898385",
+      "yandex": null,
+      "google": null,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "not_found"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "not_found"
+        }
+      }
+    },
+    {
+      "id": "484166505",
+      "yandex": null,
+      "google": null,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "not_found"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "not_found"
+        }
+      }
+    },
+    {
+      "id": "14111547",
+      "yandex": 4,
+      "google": null,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/kontrol-progressiruyushchey-miopii/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "not_found"
+        }
+      }
+    },
+    {
+      "id": "14140279",
+      "yandex": null,
+      "google": null,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "not_found"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "not_found"
+        }
+      }
+    },
+    {
+      "id": "9934583",
+      "yandex": null,
+      "google": null,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "not_found"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "not_found"
+        }
+      }
+    },
+    {
+      "id": "9934540",
+      "yandex": 5,
+      "google": null,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/astigmatizm/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "not_found"
+        }
+      }
+    },
+    {
+      "id": "8784354",
+      "yandex": null,
+      "google": null,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "not_found"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "not_found"
+        }
+      }
+    },
+    {
+      "id": "1093898386",
+      "yandex": 1,
+      "google": 2,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/astigmatizm/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/astigmatizm/"
+        }
+      }
+    },
+    {
+      "id": "922445897",
+      "yandex": 1,
+      "google": 1,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/astigmatizm/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/astigmatizm/"
+        }
+      }
+    },
+    {
+      "id": "1093898387",
+      "yandex": 1,
+      "google": 2,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/astigmatizm/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/astigmatizm/"
+        }
+      }
+    },
+    {
+      "id": "23543143",
+      "yandex": 2,
+      "google": null,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/lechenie-presbiopii/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "not_found"
+        }
+      }
+    },
+    {
+      "id": "21325050",
+      "yandex": 3,
+      "google": null,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/lechenie-presbiopii/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "not_found"
+        }
+      }
+    },
+    {
+      "id": "16032161",
+      "yandex": 1,
+      "google": null,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/lechenie-presbiopii/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "not_found"
+        }
+      }
+    },
+    {
+      "id": "14113072",
+      "yandex": 3,
+      "google": 3,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/lechenie-glaukomy/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/lechenie-glaukomy/"
+        }
+      }
+    },
+    {
+      "id": "1093898388",
+      "yandex": 5,
+      "google": null,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/lechenie-glaukomy/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "not_found",
+          "xmlstock": {
+            "source": "XMLStock Google XML",
+            "checkedAt": "2026-12-23",
+            "depth": 10,
+            "regionCode": 1012060,
+            "device": "mobile",
+            "status": "found",
+            "position": 3,
+            "url": "https://tula.krugozor-clinic.ru/uslugi/lechenie-glaukomy/"
+          }
+        }
+      }
+    },
+    {
+      "id": "1093898389",
+      "yandex": 2,
+      "google": 5,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/katarakta/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/katarakta/"
+        }
+      }
+    },
+    {
+      "id": "1082032268",
+      "yandex": 2,
+      "google": null,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/katarakta/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "not_found"
+        }
+      }
+    },
+    {
+      "id": "16032109",
+      "yandex": 6,
+      "google": 10,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/lechenie-keratokonusa/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/lechenie-keratokonusa/"
+        }
+      }
+    },
+    {
+      "id": "320008",
+      "yandex": 3,
+      "google": null,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/lechenie-keratokonusa/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "not_found"
+        }
+      }
+    },
+    {
+      "id": "8350619",
+      "yandex": null,
+      "google": 1,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "not_found"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/diagnostika-patologii-setchatki-okt-i-angio-okt/"
+        }
+      }
+    },
+    {
+      "id": "37864028",
+      "yandex": null,
+      "google": 1,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "not_found"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/diagnostika-patologii-setchatki-okt-i-angio-okt/"
+        }
+      }
+    },
+    {
+      "id": "47622130",
+      "yandex": 1,
+      "google": null,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/zabolevaniya-setchatki-glaza/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "not_found"
+        }
+      }
+    },
+    {
+      "id": "47622132",
+      "yandex": 6,
+      "google": 4,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/zabolevaniya-setchatki-glaza/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/diagnostika-patologii-setchatki-okt-i-angio-okt/"
+        }
+      }
+    },
+    {
+      "id": "933423732",
+      "yandex": 10,
+      "google": 7,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/podbor-ochkov/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/podbor-ochkov/"
+        }
+      }
+    },
+    {
+      "id": "538084",
+      "yandex": null,
+      "google": 4,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "not_found"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/podbor-ochkov/"
+        }
+      }
+    },
+    {
+      "id": "23743470",
+      "yandex": null,
+      "google": null,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "not_found"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "not_found"
+        }
+      }
+    },
+    {
+      "id": "2166141",
+      "yandex": 9,
+      "google": 4,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/kompleksnaya-diagnostika-zreniya/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/podbor-ochkov/"
+        }
+      }
+    },
+    {
+      "id": "37892797",
+      "yandex": null,
+      "google": 8,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "not_found"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/podbor-ochkov/"
+        }
+      }
+    },
+    {
+      "id": "67298671",
+      "yandex": 7,
+      "google": 1,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/ceny/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/podbor-ochkov/"
+        }
+      }
+    },
+    {
+      "id": "150909442",
+      "yandex": 3,
+      "google": 10,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/podbor-ochkov/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/ceny/"
+        }
+      }
+    },
+    {
+      "id": "113608290",
+      "yandex": 22,
+      "google": 9,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/blog/progressivnye-ochki/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/blog/progressivnye-ochki/"
+        }
+      }
+    },
+    {
+      "id": "2089924",
+      "yandex": 2,
+      "google": 21,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/ceny/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/ceny/"
+        }
+      }
+    },
+    {
+      "id": "1093898390",
+      "yandex": 8,
+      "google": 2,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/ceny/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/individualnye-kontaktnye-linzy/"
+        }
+      }
+    },
+    {
+      "id": "538030",
+      "yandex": 16,
+      "google": 2,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/ceny/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/individualnye-kontaktnye-linzy/"
+        }
+      }
+    },
+    {
+      "id": "1092734778",
+      "yandex": 2,
+      "google": 1,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/individualnye-kontaktnye-linzy/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/individualnye-kontaktnye-linzy/"
+        }
+      }
+    },
+    {
+      "id": "64035997",
+      "yandex": 2,
+      "google": 5,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/individualnye-kontaktnye-linzy/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/individualnye-kontaktnye-linzy/"
+        }
+      }
+    },
+    {
+      "id": "1093898391",
+      "yandex": 7,
+      "google": 3,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/ceny/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/individualnye-kontaktnye-linzy/"
+        }
+      }
+    },
+    {
+      "id": "5348820",
+      "yandex": null,
+      "google": null,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "not_found"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "not_found"
+        }
+      }
+    },
+    {
+      "id": "5348888",
+      "yandex": null,
+      "google": 2,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "not_found"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/individualnye-kontaktnye-linzy/"
+        }
+      }
+    },
+    {
+      "id": "47150409",
+      "yandex": 3,
+      "google": 15,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/ceny/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/podbor-ochkov/",
+          "xmlstock": {
+            "source": "XMLStock Google XML",
+            "checkedAt": "2026-12-23",
+            "depth": 10,
+            "regionCode": 1012060,
+            "device": "mobile",
+            "status": "found",
+            "position": 4,
+            "url": "https://tula.krugozor-clinic.ru/uslugi/individualnye-kontaktnye-linzy/"
+          }
+        }
+      }
+    },
+    {
+      "id": "158304587",
+      "yandex": 10,
+      "google": null,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/priem-detskogo-oftalmologa/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "not_found",
+          "xmlstock": {
+            "source": "XMLStock Google XML",
+            "checkedAt": "2026-12-23",
+            "depth": 9,
+            "regionCode": 1012060,
+            "device": "mobile",
+            "status": "found",
+            "position": 2,
+            "url": "https://tula.krugozor-clinic.ru/uslugi/individualnye-kontaktnye-linzy/"
+          }
+        }
+      }
+    },
+    {
+      "id": "1093898392",
+      "yandex": 9,
+      "google": 2,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/individualnye-kontaktnye-linzy/"
+        }
+      }
+    },
+    {
+      "id": "9909963",
+      "yandex": 8,
+      "google": null,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/ceny/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "not_found"
+        }
+      }
+    },
+    {
+      "id": "89611416",
+      "yandex": null,
+      "google": 18,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "not_found"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/priem-detskogo-oftalmologa/",
+          "xmlstock": {
+            "source": "XMLStock Google XML",
+            "checkedAt": "2026-12-23",
+            "depth": 9,
+            "regionCode": 1012060,
+            "device": "mobile",
+            "status": "found",
+            "position": 3,
+            "url": "https://tula.krugozor-clinic.ru/uslugi/individualnye-kontaktnye-linzy/"
+          }
+        }
+      }
+    },
+    {
+      "id": "89611418",
+      "yandex": 30,
+      "google": 3,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/individualnye-kontaktnye-linzy/"
+        }
+      }
+    },
+    {
+      "id": "1602224",
+      "yandex": 3,
+      "google": 6,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/individualnye-kontaktnye-linzy/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/individualnye-kontaktnye-linzy/"
+        }
+      }
+    },
+    {
+      "id": "389813364",
+      "yandex": null,
+      "google": 6,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "not_found"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/individualnye-kontaktnye-linzy/"
+        }
+      }
+    },
+    {
+      "id": "12152125",
+      "yandex": 2,
+      "google": 1,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/individualnye-kontaktnye-linzy/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/individualnye-kontaktnye-linzy/"
+        }
+      }
+    },
+    {
+      "id": "5348801",
+      "yandex": 2,
+      "google": 5,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/ortokeratologiya-nochnye-kontaktnye-linzy/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/ortokeratologiya-nochnye-kontaktnye-linzy/"
+        }
+      }
+    },
+    {
+      "id": "158524343",
+      "yandex": 1,
+      "google": 2,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/ortokeratologiya-nochnye-kontaktnye-linzy/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/ortokeratologiya-nochnye-kontaktnye-linzy/"
+        }
+      }
+    },
+    {
+      "id": "5348849",
+      "yandex": 6,
+      "google": 2,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/ortokeratologiya-nochnye-kontaktnye-linzy/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/ortokeratologiya-nochnye-kontaktnye-linzy/"
+        }
+      }
+    },
+    {
+      "id": "9905063",
+      "yandex": 5,
+      "google": null,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/ortokeratologiya-nochnye-kontaktnye-linzy/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "not_found"
+        }
+      }
+    },
+    {
+      "id": "1926354",
+      "yandex": 4,
+      "google": null,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/ortokeratologiya-nochnye-kontaktnye-linzy/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "not_found"
+        }
+      }
+    },
+    {
+      "id": "9995516",
+      "yandex": 4,
+      "google": 4,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/ortokeratologiya-nochnye-kontaktnye-linzy/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/ortokeratologiya-nochnye-kontaktnye-linzy/"
+        }
+      }
+    },
+    {
+      "id": "215490190",
+      "yandex": 1,
+      "google": 2,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/ortokeratologiya-nochnye-kontaktnye-linzy/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/ortokeratologiya-nochnye-kontaktnye-linzy/"
+        }
+      }
+    },
+    {
+      "id": "494541",
+      "yandex": 2,
+      "google": 3,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/ortokeratologiya-nochnye-kontaktnye-linzy/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/"
+        }
+      }
+    },
+    {
+      "id": "389841540",
+      "yandex": 1,
+      "google": 1,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/ortokeratologiya-nochnye-kontaktnye-linzy/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/ortokeratologiya-nochnye-kontaktnye-linzy/"
+        }
+      }
+    },
+    {
+      "id": "894564185",
+      "yandex": 1,
+      "google": 1,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/ortokeratologiya-nochnye-kontaktnye-linzy/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/ortokeratologiya-nochnye-kontaktnye-linzy/"
+        }
+      }
+    },
+    {
+      "id": "773823973",
+      "yandex": 1,
+      "google": 1,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/ortokeratologiya-nochnye-kontaktnye-linzy/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/ortokeratologiya-nochnye-kontaktnye-linzy/"
+        }
+      }
+    },
+    {
+      "id": "47150410",
+      "yandex": 2,
+      "google": null,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/ortokeratologiya-nochnye-kontaktnye-linzy/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "not_found"
+        }
+      }
+    },
+    {
+      "id": "113809944",
+      "yandex": 7,
+      "google": null,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/ortokeratologiya-nochnye-kontaktnye-linzy/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "not_found"
+        }
+      }
+    },
+    {
+      "id": "472029",
+      "yandex": 6,
+      "google": null,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/ortokeratologiya-nochnye-kontaktnye-linzy/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "not_found"
+        }
+      }
+    },
+    {
+      "id": "9904314",
+      "yandex": 5,
+      "google": 12,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/ortokeratologiya-nochnye-kontaktnye-linzy/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/ortokeratologiya-nochnye-kontaktnye-linzy/",
+          "xmlstock": {
+            "source": "XMLStock Google XML",
+            "checkedAt": "2026-12-23",
+            "depth": 10,
+            "regionCode": 1012060,
+            "device": "mobile",
+            "status": "not_found"
+          }
+        }
+      }
+    },
+    {
+      "id": "54013043",
+      "yandex": 2,
+      "google": 3,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/ortokeratologiya-nochnye-kontaktnye-linzy/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/ortokeratologiya-nochnye-kontaktnye-linzy/"
+        }
+      }
+    },
+    {
+      "id": "815273168",
+      "yandex": null,
+      "google": null,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "not_found"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "not_found"
+        }
+      }
+    },
+    {
+      "id": "1093898393",
+      "yandex": 1,
+      "google": 1,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/ortokeratologiya-nochnye-kontaktnye-linzy/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/ortokeratologiya-nochnye-kontaktnye-linzy/"
+        }
+      }
+    },
+    {
+      "id": "894564190",
+      "yandex": 1,
+      "google": 1,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/ortokeratologiya-nochnye-kontaktnye-linzy/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/ortokeratologiya-nochnye-kontaktnye-linzy/"
+        }
+      }
+    },
+    {
+      "id": "1093898394",
+      "yandex": null,
+      "google": null,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "not_found"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "not_found"
+        }
+      }
+    },
+    {
+      "id": "650800",
+      "yandex": 3,
+      "google": null,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/skleralnye-linzy/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "not_found"
+        }
+      }
+    },
+    {
+      "id": "80400297",
+      "yandex": 4,
+      "google": null,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/skleralnye-linzy/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "not_found"
+        }
+      }
+    },
+    {
+      "id": "6568749",
+      "yandex": 9,
+      "google": 3,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/skleralnye-linzy/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/skleralnye-linzy/"
+        }
+      }
+    },
+    {
+      "id": "1093898395",
+      "yandex": 6,
+      "google": 23,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/skleralnye-linzy/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/lechenie-keratokonusa/",
+          "xmlstock": {
+            "source": "XMLStock Google XML",
+            "checkedAt": "2026-12-23",
+            "depth": 9,
+            "regionCode": 1012060,
+            "device": "mobile",
+            "status": "found",
+            "position": 6,
+            "url": "https://tula.krugozor-clinic.ru/uslugi/lechenie-keratokonusa/"
+          }
+        }
+      }
+    },
+    {
+      "id": "21631324",
+      "yandex": 9,
+      "google": 11,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/skleralnye-linzy/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/lechenie-keratokonusa/"
+        }
+      }
+    },
+    {
+      "id": "134977",
+      "yandex": 6,
+      "google": null,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/bifokalnye-myagkie-kontaktnye-linzy/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "not_found"
+        }
+      }
+    },
+    {
+      "id": "183705549",
+      "yandex": null,
+      "google": null,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "not_found"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "not_found"
+        }
+      }
+    },
+    {
+      "id": "214363542",
+      "yandex": null,
+      "google": null,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "not_found"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "not_found"
+        }
+      }
+    },
+    {
+      "id": "714388810",
+      "yandex": null,
+      "google": null,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "not_found"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "not_found"
+        }
+      }
+    },
+    {
+      "id": "331634192",
+      "yandex": 2,
+      "google": 1,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/apparatnoe-lechenie-zreniya-u-detey/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/priem-detskogo-oftalmologa/"
+        }
+      }
+    },
+    {
+      "id": "10323455",
+      "yandex": 18,
+      "google": null,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/priem-detskogo-oftalmologa/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "not_found"
+        }
+      }
+    },
+    {
+      "id": "111101",
+      "yandex": 20,
+      "google": null,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "not_found"
+        }
+      }
+    },
+    {
+      "id": "1093898396",
+      "yandex": 2,
+      "google": 1,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/apparatnoe-lechenie-zreniya-u-detey/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/apparatnoe-lechenie-zreniya-u-detey/"
+        }
+      }
+    },
+    {
+      "id": "16032165",
+      "yandex": null,
+      "google": null,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "not_found"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "not_found"
+        }
+      }
+    },
+    {
+      "id": "12965741",
+      "yandex": null,
+      "google": null,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "not_found"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "not_found"
+        }
+      }
+    },
+    {
+      "id": "780933459",
+      "yandex": 2,
+      "google": 11,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/apparatnoe-lechenie-zreniya-u-detey/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/",
+          "xmlstock": {
+            "source": "XMLStock Google XML",
+            "checkedAt": "2026-12-23",
+            "depth": 10,
+            "regionCode": 1012060,
+            "device": "mobile",
+            "status": "found",
+            "position": 7,
+            "url": "https://tula.krugozor-clinic.ru/uslugi/apparatnoe-lechenie-zreniya-u-detey/"
+          }
+        }
+      }
+    },
+    {
+      "id": "34658515",
+      "yandex": null,
+      "google": 2,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "not_found"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/apparatnoe-lechenie-zreniya-u-detey/"
+        }
+      }
+    },
+    {
+      "id": "39222368",
+      "yandex": 1,
+      "google": 2,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/apparatnoe-lechenie-zreniya-u-detey/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/apparatnoe-lechenie-zreniya-u-detey/"
+        }
+      }
+    },
+    {
+      "id": "12454274",
+      "yandex": null,
+      "google": null,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "not_found"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "not_found"
+        }
+      }
+    },
+    {
+      "id": "894564163",
+      "yandex": 2,
+      "google": 9,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/apparatnoe-lechenie-zreniya-u-detey/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/priem-detskogo-oftalmologa/"
+        }
+      }
+    },
+    {
+      "id": "26490945",
+      "yandex": null,
+      "google": null,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "not_found"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "not_found"
+        }
+      }
+    },
+    {
+      "id": "336778064",
+      "yandex": 19,
+      "google": null,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/kompleksnaya-diagnostika-zreniya/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "not_found"
+        }
+      }
+    },
+    {
+      "id": "90299426",
+      "yandex": null,
+      "google": null,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "not_found"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "not_found"
+        }
+      }
+    },
+    {
+      "id": "1003210805",
+      "yandex": 2,
+      "google": 2,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/diagnostika-patologii-setchatki-okt-i-angio-okt/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/diagnostika-patologii-setchatki-okt-i-angio-okt/"
+        }
+      }
+    },
+    {
+      "id": "56639597",
+      "yandex": 7,
+      "google": 5,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/diagnostika-patologii-setchatki-okt-i-angio-okt/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/diagnostika-patologii-setchatki-okt-i-angio-okt/"
+        }
+      }
+    },
+    {
+      "id": "71607095",
+      "yandex": null,
+      "google": 4,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "not_found"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/diagnostika-patologii-setchatki-okt-i-angio-okt/"
+        }
+      }
+    },
+    {
+      "id": "18955870",
+      "yandex": 4,
+      "google": 5,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/diagnostika-patologii-setchatki-okt-i-angio-okt/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/diagnostika-patologii-setchatki-okt-i-angio-okt/"
+        }
+      }
+    },
+    {
+      "id": "11055674",
+      "yandex": 26,
+      "google": 1,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/diagnostika-patologii-setchatki-okt-i-angio-okt/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/diagnostika-patologii-setchatki-okt-i-angio-okt/"
+        }
+      }
+    },
+    {
+      "id": "64151310",
+      "yandex": null,
+      "google": null,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "not_found"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "not_found"
+        }
+      }
+    },
+    {
+      "id": "64151309",
+      "yandex": 24,
+      "google": 5,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/diagnostika-patologii-setchatki-okt-i-angio-okt/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/diagnostika-patologii-setchatki-okt-i-angio-okt/"
+        }
+      }
+    },
+    {
+      "id": "582087104",
+      "yandex": null,
+      "google": 4,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "not_found"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/diagnostika-patologii-setchatki-okt-i-angio-okt/"
+        }
+      }
+    },
+    {
+      "id": "56639589",
+      "yandex": null,
+      "google": null,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "not_found"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "not_found"
+        }
+      }
+    },
+    {
+      "id": "72322938",
+      "yandex": 4,
+      "google": 2,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/diagnostika-patologii-setchatki-okt-i-angio-okt/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/diagnostika-patologii-setchatki-okt-i-angio-okt/"
+        }
+      }
+    },
+    {
+      "id": "1093898397",
+      "yandex": 5,
+      "google": 2,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/diagnostika-patologii-setchatki-okt-i-angio-okt/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/diagnostika-patologii-setchatki-okt-i-angio-okt/"
+        }
+      }
+    },
+    {
+      "id": "1075763927",
+      "yandex": 3,
+      "google": 2,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/diagnostika-patologii-setchatki-okt-i-angio-okt/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/diagnostika-patologii-setchatki-okt-i-angio-okt/"
+        }
+      }
+    },
+    {
+      "id": "1093898398",
+      "yandex": 4,
+      "google": 2,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/diagnostika-patologii-setchatki-okt-i-angio-okt/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/diagnostika-patologii-setchatki-okt-i-angio-okt/"
+        }
+      }
+    },
+    {
+      "id": "368539066",
+      "yandex": 3,
+      "google": null,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/kompleksnaya-diagnostika-zreniya/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "not_found",
+          "xmlstock": {
+            "source": "XMLStock Google XML",
+            "checkedAt": "2026-12-23",
+            "depth": 10,
+            "regionCode": 1012060,
+            "device": "mobile",
+            "status": "found",
+            "position": 3,
+            "url": "https://tula.krugozor-clinic.ru/uslugi/diagnostika-patologii-setchatki-okt-i-angio-okt/"
+          }
+        }
+      }
+    },
+    {
+      "id": "1093898399",
+      "yandex": 4,
+      "google": 4,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/diagnostika-patologii-setchatki-okt-i-angio-okt/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/diagnostika-patologii-setchatki-okt-i-angio-okt/"
+        }
+      }
+    },
+    {
+      "id": "368537947",
+      "yandex": null,
+      "google": null,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "not_found"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "not_found"
+        }
+      }
+    },
+    {
+      "id": "79128070",
+      "yandex": 15,
+      "google": null,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/diagnostika-patologii-setchatki-okt-i-angio-okt/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "not_found"
+        }
+      }
+    },
+    {
+      "id": "11056129",
+      "yandex": null,
+      "google": 2,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "not_found"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/diagnostika-patologii-setchatki-okt-i-angio-okt/"
+        }
+      }
+    },
+    {
+      "id": "96573252",
+      "yandex": 10,
+      "google": null,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/diagnostika-patologii-setchatki-okt-i-angio-okt/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "not_found"
+        }
+      }
+    },
+    {
+      "id": "21061523",
+      "yandex": null,
+      "google": 4,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "not_found"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/oftalmoskopiya/"
+        }
+      }
+    },
+    {
+      "id": "4181808",
+      "yandex": null,
+      "google": 3,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "not_found"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/oftalmoskopiya/"
+        }
+      }
+    },
+    {
+      "id": "4181809",
+      "yandex": 2,
+      "google": 1,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/oftalmoskopiya/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/oftalmoskopiya/"
+        }
+      }
+    },
+    {
+      "id": "894564195",
+      "yandex": 2,
+      "google": 2,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/oftalmoskopiya/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/oftalmoskopiya/"
+        }
+      }
+    },
+    {
+      "id": "4181812",
+      "yandex": 2,
+      "google": 1,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/oftalmoskopiya/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/oftalmoskopiya/"
+        }
+      }
+    },
+    {
+      "id": "4181814",
+      "yandex": null,
+      "google": 2,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "not_found"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/oftalmoskopiya/"
+        }
+      }
+    },
+    {
+      "id": "18955868",
+      "yandex": null,
+      "google": null,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "not_found"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "not_found"
+        }
+      }
+    },
+    {
+      "id": "56613454",
+      "yandex": null,
+      "google": null,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "not_found"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "not_found"
+        }
+      }
+    },
+    {
+      "id": "12553775",
+      "yandex": null,
+      "google": null,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "not_found"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "not_found"
+        }
+      }
+    },
+    {
+      "id": "18955869",
+      "yandex": null,
+      "google": null,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "not_found"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "not_found"
+        }
+      }
+    },
+    {
+      "id": "1083346606",
+      "yandex": null,
+      "google": null,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "not_found"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "not_found"
+        }
+      }
+    },
+    {
+      "id": "18955880",
+      "yandex": null,
+      "google": null,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "not_found"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "not_found"
+        }
+      }
+    },
+    {
+      "id": "18955884",
+      "yandex": null,
+      "google": 5,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "not_found"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/tonometriya/"
+        }
+      }
+    },
+    {
+      "id": "21061455",
+      "yandex": 6,
+      "google": 7,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/tonometriya/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/tonometriya/"
+        }
+      }
+    },
+    {
+      "id": "21324982",
+      "yandex": null,
+      "google": 1,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "not_found",
+          "xmlstock": {
+            "source": "XMLStock Yandex Live",
+            "checkedAt": "2026-12-23",
+            "depth": 10,
+            "regionCode": 15,
+            "device": "mobile",
+            "status": "found",
+            "position": 9,
+            "url": "https://tula.krugozor-clinic.ru/uslugi/keratotopografiya/"
+          }
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/keratotopografiya/"
+        }
+      }
+    },
+    {
+      "id": "21324983",
+      "yandex": 10,
+      "google": 3,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/keratotopografiya/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/keratotopografiya/"
+        }
+      }
+    },
+    {
+      "id": "894564155",
+      "yandex": 1,
+      "google": 1,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/keratotopografiya/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/keratotopografiya/"
+        }
+      }
+    },
+    {
+      "id": "21324541",
+      "yandex": null,
+      "google": null,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "not_found",
+          "xmlstock": {
+            "source": "XMLStock Yandex Live",
+            "checkedAt": "2026-12-23",
+            "depth": 10,
+            "regionCode": 15,
+            "device": "mobile",
+            "status": "not_found"
+          }
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "not_found"
+        }
+      }
+    },
+    {
+      "id": "146570826",
+      "yandex": 3,
+      "google": null,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/opticheskaya-biometriya/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "not_found"
+        }
+      }
+    },
+    {
+      "id": "35706277",
+      "yandex": 2,
+      "google": null,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/opticheskaya-biometriya/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "not_found"
+        }
+      }
+    },
+    {
+      "id": "27547369",
+      "yandex": null,
+      "google": 3,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "not_found"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/izmerenie-tolshchiny-rogovitsy-pakhimetriya/"
+        }
+      }
+    },
+    {
+      "id": "74794083",
+      "yandex": null,
+      "google": 2,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "not_found"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/izmerenie-tolshchiny-rogovitsy-pakhimetriya/"
+        }
+      }
+    },
+    {
+      "id": "72322947",
+      "yandex": 5,
+      "google": 1,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/izmerenie-tolshchiny-rogovitsy-pakhimetriya/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/izmerenie-tolshchiny-rogovitsy-pakhimetriya/"
+        }
+      }
+    },
+    {
+      "id": "21324970",
+      "yandex": null,
+      "google": 3,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "not_found"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/izmerenie-tolshchiny-rogovitsy-pakhimetriya/"
+        }
+      }
+    },
+    {
+      "id": "9909862",
+      "yandex": 10,
+      "google": 6,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/avtorefraktometriya-glaza/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/avtorefraktometriya-glaza/"
+        }
+      }
+    },
+    {
+      "id": "13627053",
+      "yandex": null,
+      "google": null,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "not_found"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "not_found"
+        }
+      }
+    },
+    {
+      "id": "21061531",
+      "yandex": null,
+      "google": null,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "not_found"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "not_found"
+        }
+      }
+    },
+    {
+      "id": "74794097",
+      "yandex": null,
+      "google": 7,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "not_found",
+          "xmlstock": {
+            "source": "XMLStock Yandex Live",
+            "checkedAt": "2026-12-23",
+            "depth": 10,
+            "regionCode": 15,
+            "device": "mobile",
+            "status": "not_found"
+          }
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/issledovanie-akkomodatsii-glaza/"
+        }
+      }
+    },
+    {
+      "id": "796215219",
+      "yandex": 1,
+      "google": null,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/meybografiya/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "not_found",
+          "xmlstock": {
+            "source": "XMLStock Google XML",
+            "checkedAt": "2026-12-23",
+            "depth": 8,
+            "regionCode": 1012060,
+            "device": "mobile",
+            "status": "found",
+            "position": 1,
+            "url": "https://tula.krugozor-clinic.ru/uslugi/meybografiya/"
+          }
+        }
+      }
+    },
+    {
+      "id": "27100215",
+      "yandex": 8,
+      "google": null,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/test-shirmera-otsenka-slezoproduktsii/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "not_found"
+        }
+      }
+    },
+    {
+      "id": "35706284",
+      "yandex": null,
+      "google": null,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "not_found"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "not_found"
+        }
+      }
+    },
+    {
+      "id": "1093898400",
+      "yandex": 5,
+      "google": 3,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/"
+        }
+      }
+    },
+    {
+      "id": "9908572",
+      "yandex": 28,
+      "google": null,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/blog/multifokalnye-kontaktnye-linzy/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "not_found"
+        }
+      }
+    },
+    {
+      "id": "188492604",
+      "yandex": null,
+      "google": null,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "not_found"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "not_found"
+        }
+      }
+    },
+    {
+      "id": "272325905",
+      "yandex": null,
+      "google": null,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "not_found"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "not_found"
+        }
+      }
+    },
+    {
+      "id": "116325167",
+      "yandex": null,
+      "google": 6,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "not_found"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/blog/progressivnye-ochki/"
+        }
+      }
+    },
+    {
+      "id": "163449214",
+      "yandex": null,
+      "google": 6,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "not_found"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/blog/progressivnye-ochki/"
+        }
+      }
+    },
+    {
+      "id": "1093898401",
+      "yandex": null,
+      "google": null,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "not_found"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "not_found"
+        }
+      }
+    },
+    {
+      "id": "2089908",
+      "yandex": null,
+      "google": null,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "not_found"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "not_found"
+        }
+      }
+    },
+    {
+      "id": "96434846",
+      "yandex": null,
+      "google": null,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "not_found"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "not_found"
+        }
+      }
+    },
+    {
+      "id": "295834",
+      "yandex": null,
+      "google": null,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "not_found"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "not_found"
+        }
+      }
+    },
+    {
+      "id": "2089917",
+      "yandex": null,
+      "google": null,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "not_found"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "not_found"
+        }
+      }
+    },
+    {
+      "id": "2018738",
+      "yandex": null,
+      "google": null,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "not_found"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "not_found"
+        }
+      }
+    },
+    {
+      "id": "62696899",
+      "yandex": null,
+      "google": null,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "not_found"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "not_found"
+        }
+      }
+    },
+    {
+      "id": "29270582",
+      "yandex": null,
+      "google": null,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "not_found"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "not_found",
+          "xmlstock": {
+            "source": "XMLStock Google XML",
+            "checkedAt": "2026-12-23",
+            "depth": 9,
+            "regionCode": 1012060,
+            "device": "mobile",
+            "status": "incomplete"
+          }
+        }
+      }
+    },
+    {
+      "id": "538085",
+      "yandex": 6,
+      "google": 3,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/blog/na-chto-obratit-vnimanie-pri-podbore-ochkov/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/podbor-ochkov/"
+        }
+      }
+    },
+    {
+      "id": "14112160",
+      "yandex": null,
+      "google": null,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "not_found"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "not_found"
+        }
+      }
+    },
+    {
+      "id": "13965569",
+      "yandex": null,
+      "google": null,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "not_found"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "not_found"
+        }
+      }
+    },
+    {
+      "id": "23848215",
+      "yandex": null,
+      "google": null,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "not_found"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "not_found"
+        }
+      }
+    },
+    {
+      "id": "4392831",
+      "yandex": null,
+      "google": null,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "not_found"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "not_found"
+        }
+      }
+    },
+    {
+      "id": "27437251",
+      "yandex": null,
+      "google": null,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "not_found"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "not_found"
+        }
+      }
+    },
+    {
+      "id": "18955892",
+      "yandex": null,
+      "google": null,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "not_found"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "not_found"
+        }
+      }
+    },
+    {
+      "id": "222985145",
+      "yandex": null,
+      "google": 2,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "not_found"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/uslugi/kontrol-progressiruyushchey-miopii/"
+        }
+      }
+    },
+    {
+      "id": "5125145",
+      "yandex": 7,
+      "google": null,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "found",
+          "url": "https://tula.krugozor-clinic.ru/meropriyatiya-po-profilaktike-blizorukosti/"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "not_found"
+        }
+      }
+    },
+    {
+      "id": "46749611",
+      "yandex": null,
+      "google": null,
+      "observations": {
+        "yandex": {
+          "source": "Topvisor",
+          "status": "not_found"
+        },
+        "google": {
+          "source": "Topvisor",
+          "status": "not_found"
+        }
+      }
+    }
+  ];
+  const queries = new Map(snapshot.rows.map(row => [row.id, row]));
+  const after = {
+    ...snapshot,
+    date: '2026-12-23',
+    engines: {
+      yandex: {...snapshot.engines.yandex, checkedAt: '2026-12-23'},
+      google: {...snapshot.engines.google, checkedAt: '2026-12-23'}
+    },
+    rows: latest.map(reading => ({...queries.get(reading.id), ...reading}))
+  };
+  const workPages = [
+    "/",
+    "/uslugi/priem-oftalmologa/",
+    "/uslugi/priem-detskogo-oftalmologa/",
+    "/uslugi/kompleksnaya-diagnostika-zreniya/",
+    "/uslugi/podbor-ochkov/",
+    "/uslugi/podbor-kontaktnykh-linz/",
+    "/uslugi/apparatnoe-lechenie-zreniya-u-detey/"
+  ];
+  const selected = snapshot.rows.filter(row => workPages.includes(row.target.replace('https://tula.krugozor-clinic.ru', '')));
   return {
     defaultCohort: 'all',
-    cohorts: [{id: 'all', label: 'Все запросы', keywordIds: snapshot.rows.map(row => row.id)}],
+    brandNote: 'По брендовому запросу «Кругозор Тула» 10 декабря главная страница была первой в Яндексе и Google. Этот запрос проверяли отдельно через XMLStock.',
+    cohorts: [
+      {id: 'all', label: 'Все запросы', keywordIds: snapshot.rows.map(row => row.id)},
+      {
+        id: 'december-pages', label: 'Главная и 6 страниц услуг', workMonth: '2026-12',
+        note: '112 запросов для главной и шести страниц услуг, которые создали или обновили в декабре.',
+        keywordIds: selected.map(row => row.id), pageUrls: workPages
+      }
+    ],
     start: snapshot,
-    after: snapshot
+    before: snapshot,
+    after
   };
 }

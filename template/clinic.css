@@ -48,6 +48,61 @@
 .weekly-mark:focus-visible{outline:none}
 .weekly-mark:focus-visible .weekly-hit{stroke:var(--mark-color);stroke-width:1.5}
 .weekly-readout{margin:0;color:var(--muted);font-size:13px;min-height:21px;line-height:1.55}
+.daily-visits {
+  --previous-line: #7665a0;
+}
+.daily-visits .weekly-legend .previous-key {
+  border-color: var(--previous-line);
+  border-top-style: dashed;
+}
+.daily-visits .traffic-previous {
+  stroke: var(--previous-line);
+  stroke-dasharray: 5 4;
+}
+.daily-visits .previous-dot { fill: var(--previous-line); }
+.daily-mark:not(.is-current) .weekly-dot,
+.daily-mark:not(.is-current) .traffic-guide { visibility: hidden; }
+.daily-mark .traffic-guide {
+  stroke: var(--muted);
+  opacity: .45;
+  stroke-dasharray: 3 3;
+}
+.daily-mark:focus { outline: none; }
+.daily-mark:focus-visible .traffic-guide { opacity: 1; stroke-width: 2; }
+.daily-visits .weekly-figure { overflow: hidden; }
+.daily-visits .weekly-readout { font-variant-numeric: tabular-nums; }
+.daily-visits .traffic-note { margin: 12px 0 0; line-height: 1.6; font-size: 14px; }
+.daily-visits .visits-change { font-size: 16px; }
+.monthly-results .position-rechecks {
+  margin-bottom: 26px;
+  padding: 20px 30px;
+  min-width: 0;
+}
+.position-rechecks summary {
+  cursor: pointer;
+  color: var(--ink);
+  line-height: 1.55;
+  font-size: 16px;
+  font-weight: 600;
+}
+.position-rechecks summary::marker { color: var(--accent); }
+.position-rechecks p {
+  color: var(--muted);
+  line-height: 1.7;
+  font-size: 15px;
+  margin: 16px 0;
+}
+.position-rechecks h4 {
+  font-size: 16px;
+  line-height: 1.55;
+  margin: 22px 0 10px;
+}
+.position-rechecks .evidence-table { width: 100%; font-size: 14px; }
+@media(max-width:720px){
+  .monthly-results .position-rechecks { padding: 15px 16px; margin-bottom: 18px; }
+  .position-rechecks summary { font-size: 15px; }
+  .daily-visits .visits-heading { display: grid; gap: 14px; }
+}
 .monthly-results .visibility-summary{padding:24px 30px;margin-bottom:26px}
 .visibility-heading{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px 16px;margin-bottom:20px}
 .visibility-heading h3{font-size:22px;line-height:1.35;letter-spacing:-.02em;margin:0}

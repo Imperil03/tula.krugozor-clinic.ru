@@ -40,12 +40,12 @@
     return {engine, searcher:String(meta.searcher ?? (engine === 'yandex' ? 0 : 1)),
       region:normalize(meta.region ?? snapshot.region), regionId:meta.regionId == null ? null : String(meta.regionId),
       index:meta.index == null ? null : String(meta.index), device:device(meta.device ?? snapshot.device),
-      language:normalize(meta.language ?? meta.lang ?? 'ru'), depth:meta.depth == null ? null : Number(meta.depth)};
+      language:normalize(meta.language ?? meta.lang ?? 'ru'), mode:normalize(meta.mode ?? ''), depth:meta.depth == null ? null : Number(meta.depth)};
   }
   function sameSettings(before, after, engine) {
     const a = settingsContext(before,engine), b = settingsContext(after,engine);
     if (!a || !b) return false;
-    return ['engine','searcher','region','device','language'].every(key => a[key] === b[key]) &&
+    return ['engine','searcher','region','device','language','mode'].every(key => a[key] === b[key]) &&
       ['regionId','index','depth'].every(key => a[key] === null || b[key] === null || a[key] === b[key]);
   }
   function observation(snapshot, row, engine) {
@@ -211,6 +211,15 @@
         for (const period of [traffic.period,traffic.comparisonPeriod,traffic.forecastPeriod].filter(Boolean)) check(validDate(period.from) && validDate(period.to) && period.from <= period.to, `${label}: неверный период трафика.`);
         for (const engine of Object.values(traffic.engines || {})) check(['current','previous'].every(key => Number.isInteger(engine[key]) && engine[key] >= 0), `${label}: неверный трафик поисковика.`);
         if (own(traffic,'forecastVisits')) check(Number.isInteger(traffic.forecastVisits) && traffic.forecastVisits >= 0, `${label}: неверный прогноз трафика.`);
+        if (traffic.daily) {
+          const {current,previous} = traffic.daily;
+          const valid = (days, period, total) => Array.isArray(days) && days.length > 0 &&
+            days.every(count => Number.isInteger(count) && count >= 0) &&
+            days.reduce((sum,value) => sum + value,0) === total &&
+            days.length === 1 + (Date.parse(period?.to) - Date.parse(period?.from)) / 86400000;
+          check(valid(current, traffic.period, traffic.visits) && valid(previous, traffic.comparisonPeriod, traffic.previousVisits) &&
+            current.length === previous.length, `${label}: проверьте дневные визиты и периоды сравнения.`);
+        }
         for (const week of traffic.weekly || []) {
           const summed = report.resultLayout === 'monthly';
           const fields = summed ? ['visits','actual','forecast'] : ['visits','google','yandex','other'];

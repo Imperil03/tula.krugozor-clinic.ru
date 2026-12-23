@@ -10,6 +10,15 @@
   const number = value => new Intl.NumberFormat('ru-RU',{maximumFractionDigits:1}).format(value);
   const dateLabel = value => value ? new Intl.DateTimeFormat('ru-RU',{day:'2-digit',month:'2-digit',year:'numeric'}).format(new Date(value + 'T12:00:00Z')) : '';
   const snapshotDate = (snapshot, engine) => snapshot?.engines?.[engine]?.checkedAt || snapshot?.date;
+  function snapshotRoles(engine) {
+    const previousDate = snapshotDate(view.before,engine);
+    const currentDate = snapshotDate(view.after,engine);
+    return ['start','before','after'].filter(role => {
+      if (!view[role]) return false;
+      const date = snapshotDate(view[role],engine);
+      return role !== 'start' || (date !== previousDate && date !== currentDate);
+    });
+  }
   const icon = (name, cls = '') => `<svg class="${cls}" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24">${{
     arrow:'<path d="M5 12h14m-5-5 5 5-5 5"/>', chevron:'<path d="m9 5 7 7-7 7"/>',
     download:'<path d="M12 3v12m-5-5 5 5 5-5M5 16v4h14v-4"/>',
@@ -121,9 +130,8 @@
       caption = `Стартовый замер от ${dateLabel(view.after.date)}. Запросов в выборке — ${number(total)}.`;
     }
     if (stats.yandex.comparable) {
-      const periods = [view.before.date,view.after.date].map(date => M.monthLabel(date.slice(0,7),false).toLowerCase());
       const coverage = total === selectionSize ? number(total) : `${number(total)} из ${number(selectionSize)}`;
-      caption = `Запросов с замерами за ${periods.join(' и ')} — ${coverage}`;
+      caption = `${dateLabel(view.before.date)} и ${dateLabel(view.after.date)} · Запросов с обоими замерами — ${coverage}`;
     }
     const engines = M.ENGINES.map(engine => {
       const name = engine === 'yandex' ? 'Яндекс' : 'Google';
@@ -191,12 +199,70 @@
     const grid = Array.from({length:intervals+1},(_,i) => `<line class="weekly-gridline" x1="${left}" x2="${right}" y1="${y(step*i)}" y2="${y(step*i)}"/><text x="${left-7}" y="${y(step*i)+4}" text-anchor="end">${number(step*i)}</text>`).join('');
     const area = actual.length ? `<polygon class="weekly-area" points="${x(actual[0].i)},${bottom} ${observed.join(' ')} ${x(actual.at(-1).i)},${bottom}"/><polyline class="weekly-line" points="${observed.join(' ')}"/>` : '';
     const projected = predicted.length ? `<polyline class="weekly-line weekly-line-forecast" points="${[...actual.slice(-1),...predicted].map(point).join(' ')}"/>` : '';
-    const dots = weeks.map((week,i) => `<g class="weekly-mark${weekHasForecast(week,traffic) ? ' is-forecast' : ''}${i === last ? ' is-current' : ''}" tabindex="${i === last ? 0 : -1}" data-visit-week="${i}" aria-label="${esc(weekLabel(week,traffic))}"><circle class="weekly-hit" cx="${x(i)}" cy="${y(week.visits)}" r="11"/><circle class="weekly-dot" cx="${x(i)}" cy="${y(week.visits)}" r="3.5"/></g>`).join('');
+    const dots = weeks.map((week,i) => `<g class="weekly-mark${weekHasForecast(week,traffic) ? ' is-forecast' : ''}${i === last ? ' is-current' : ''}" tabindex="${i === last ? 0 : -1}" data-visit-point="${i}" aria-label="${esc(weekLabel(week,traffic))}"><circle class="weekly-hit" cx="${x(i)}" cy="${y(week.visits)}" r="11"/><circle class="weekly-dot" cx="${x(i)}" cy="${y(week.visits)}" r="3.5"/></g>`).join('');
     const stride = Math.max(1,Math.ceil(last/(variant === 'mobile' ? 4 : 6)));
     const labels = weeks.map((week,i) => i === last || i % stride === 0 && last-i >= stride/2 ? `<text x="${x(i)}" y="${height-10}" text-anchor="${i === 0 ? 'start' : i === last ? 'end' : 'middle'}">${dateLabel(i === last ? week.to : week.from).slice(0,5)}</text>` : '').join('');
     return `<svg class="weekly-chart weekly-chart-${variant}" viewBox="0 0 ${width} ${height}" role="group" aria-label="Визиты из поиска по неделям">${grid}${area}${projected}${labels}${dots}</svg>`;
   }
+  function dailyVisits(traffic) {
+    const {daily, period, comparisonPeriod, previousVisits, visits} = traffic;
+    const previousLabel = M.monthLabel(comparisonPeriod.from.slice(0,7), false);
+    const currentLabel = M.monthLabel(period.from.slice(0,7), false);
+    const totals = {current:0, previous:0};
+    const days = daily.current.map((value,i) => {
+      totals.current += value;
+      totals.previous += daily.previous[i];
+      return {day:i+1, ...totals};
+    });
+    const difference = visits - previousVisits;
+    const sign = difference > 0 ? '+' : difference < 0 ? '−' : '';
+    const percent = previousVisits ? ` (${sign}${number(Math.abs(difference / previousVisits * 100))}%)` : '';
+    const mood = difference > 0 ? 'positive' : difference < 0 ? 'negative' : '';
+    const readout = item => `${item.day}-е число · ${previousLabel} — ${number(item.previous)} · ${currentLabel} — ${number(item.current)}`;
+    const chart = (variant, width, height) => {
+      const last = days.length-1, left = 36, right = width-15, top = 20, bottom = height-32;
+      const maximum = Math.max(visits, previousVisits, 1);
+      const step = Math.ceil(maximum/5/10)*10;
+      const x = i => +(left+(right-left)*i/Math.max(last,1)).toFixed(1);
+      const y = n => +(bottom-(bottom-top)*n/(step*5)).toFixed(1);
+      const grid = Array.from({length:6}, (_,i) => `
+        <line class="weekly-gridline" x1="${left}" x2="${right}" y1="${y(step*i)}" y2="${y(step*i)}"/>
+        <text x="${left-7}" y="${y(step*i)+4}" text-anchor="end">${number(step*i)}</text>`).join('');
+      const lines = ['previous','current'].map(key => {
+        const points = days.map((d,i)=>`${x(i)},${y(d[key])}`).join(' ');
+        return `<polyline class="weekly-line traffic-${key}" points="${points}"/>`;
+      }).join('');
+      const marks = days.map((d,i) => {
+        const label = i===0 || i===last || (d.day%5===0 && last-i>2);
+        const half = (right-left)/Math.max(last,1)/2;
+        return `<g class="weekly-mark daily-mark${i===last?' is-current':''}" tabindex="${i===last?0:-1}" data-visit-point="${i}" aria-label="${esc(readout(d))}">
+          ${label?`<text x="${x(i)}" y="${height-10}" text-anchor="middle">${d.day}</text>`:''}
+          <line class="traffic-guide" x1="${x(i)}" x2="${x(i)}" y1="${top}" y2="${bottom}"/>
+          <circle class="weekly-dot previous-dot" cx="${x(i)}" cy="${y(d.previous)}" r="3"/>
+          <circle class="weekly-dot" cx="${x(i)}" cy="${y(d.current)}" r="3"/>
+          <rect class="weekly-hit" x="${x(i)-half}" y="${top-6}" width="${2*half+0.1}" height="${bottom-top+14}"/>
+        </g>`;
+      }).join('');
+      return `<svg class="weekly-chart weekly-chart-${variant}" viewBox="0 0 ${width} ${height}" role="group" aria-label="Визиты из поиска с начала месяца по дням">${grid}${lines}${marks}</svg>`;
+    };
+    return `<section class="surface search-visits daily-visits" aria-labelledby="search-visits-heading">
+      <div class="visits-heading">
+        <div><h3 id="search-visits-heading">Визиты из поиска</h3>
+          <p class="visits-period">${periodLabel(comparisonPeriod)} и ${periodLabel(period)} · Яндекс Метрика</p>
+          <div class="visits-metric"><span class="visits-before">${number(previousVisits)}</span>${icon('arrow','visits-arrow')}<strong>${number(visits)}</strong>
+          <span class="visits-change ${mood}">${sign}${number(Math.abs(difference))}${percent}</span></div></div>
+        <div class="weekly-legend"><span><i class="previous-key"></i>${esc(previousLabel)}</span><span><i></i>${esc(currentLabel)}</span></div>
+      </div>
+      <figure class="weekly-figure">
+        <figcaption>Визиты с начала месяца по дням</figcaption>
+        ${chart('desktop',1000,214)}${chart('mobile',320,190)}
+        <p id="visits-readout" class="weekly-readout" aria-live="polite">${esc(readout(days.at(-1)))}</p>
+      </figure>
+      ${traffic.note ? `<p class="traffic-note">${esc(traffic.note)}</p>` : ''}
+    </section>`;
+  }
   function trafficHTML(traffic) {
+    if (traffic?.daily) return dailyVisits(traffic);
     if (!traffic?.weekly?.length) return '<section class="surface search-visits" aria-labelledby="search-visits-heading"><div class="visits-heading"><div><h3 id="search-visits-heading">Поисковый трафик</h3><p class="visits-period">Данные о визитах из поиска за этот месяц пока недоступны.</p></div></div></section>';
     const {visits,previousVisits,forecastPeriod,period,comparisonPeriod,weekly} = traffic;
     const change = previousVisits ? Math.round((visits-previousVisits)/previousVisits*1000)/10 : null;
@@ -240,6 +306,29 @@
     if (report.rankings?.defaultCohort) return view.rows;
     return report.archive ? report.archive.rows : state.filters.cohort === 'new' ? view.newRows : view.comparisonRows;
   }
+  function rechecksHTML() {
+    if (!view?.before) return '';
+    const groups = M.ENGINES.map(engine => {
+      const rows = view.rows.filter(row => row[engine].observations.after.xmlstock);
+      if (!rows.length) return '';
+      const name = engine === 'yandex' ? 'Яндекс' : 'Google';
+      const found = rows.filter(r => r[engine].observations.after.xmlstock.status === 'found').length;
+      const cells = rows.map(row => {
+        const result = row[engine], check = result.observations.after.xmlstock;
+        const display = check.status === 'found' ? String(check.position) :
+          check.status === 'incomplete' ? `Сайт не найден среди ${check.depth} полученных результатов` : 'Вне топ-10';
+        return [row.query,String(result.before),result.after===null?'Вне топ-30':String(result.after),display];
+      });
+      const table = tableHTML({label:`Повторная проверка · ${name}`, mobileLayout:'figures',
+        columns:['Запрос',`Топвизор · ${dateLabel(view.before.date).slice(0,5)}`,`Топвизор · ${dateLabel(view.after.date).slice(0,5)}`,`XMLStock · ${dateLabel(view.after.date).slice(0,5)}`],rows:cells});
+      return `<h4>${name} · в первой десятке при перепроверке — ${found} из ${rows.length}</h4>${table}`;
+    }).join('');
+    if (!groups) return '';
+    return `<details class="surface position-rechecks"><summary>Повторная проверка позиций в Яндексе и Google</summary>
+      <p>${dateLabel(view.after.date)} перепроверили в XMLStock запросы, по которым сайт вышел из топ-10 по данным Топвизора. Выдача меняется в течение дня. Для расчёта динамики использованы оба замера Топвизора.</p>
+      ${groups}
+      ${report.rankings.brandNote ? `<p>${esc(report.rankings.brandNote)}</p>` : ''}</details>`;
+  }
   function summaryPopulation(rows) {
     if (report.resultLayout === 'monthly' && view) return M.monthlyComparisonPopulation(rows,view.metaMatch);
     return {rows, comparable:state.filters.cohort !== 'new'};
@@ -279,7 +368,7 @@
     const archive = report.archive, rows = queryPopulation();
     const directions = [...new Set((archive ? rows : view.rows).map(r => r.direction).filter(Boolean))].sort((a,b) => a.localeCompare(b,'ru'));
     positionColumns = Object.fromEntries(M.ENGINES.map(engine => [engine, archive ? archive.dates[engine].map((d,i,dates) => ({...d,key:i,role:i === dates.length - 1 ? 'after' : i === 0 ? 'start' : 'before'})) :
-      ['start','before','after'].filter(role => view[role] && (role !== 'start' || snapshotDate(view.start,engine) !== snapshotDate(view.after,engine))).map(role => ({key:role,role,date:snapshotDate(view[role],engine)}))]));
+      snapshotRoles(engine).map(role => ({key:role,role,date:snapshotDate(view[role],engine)}))]));
     const counts = Object.fromEntries(M.ENGINES.map(e => [e,positionColumns[e].length]));
     const selected = summaryPopulation(M.filterRows(rows,state.filters,report.rankings?.cohorts)).rows;
     const heading = engine => positionColumns[engine].map((column,i) => {
@@ -302,9 +391,9 @@
     const monthly = report.resultLayout === 'monthly';
     const cohortFilter = cohorts.length ? `<div class="filter-field cohort"><label for="cohort-filter">${monthly ? 'Показать в таблице' : 'Выборка запросов'}</label><div class="select-wrap"><select id="cohort-filter">${cohortOptionsHTML(options)}</select>${icon('chevron')}</div></div>` : '';
     const cohortHint = options.some(item=>item.note) ? '<p id="cohort-note" class="cohort-note" hidden></p>' : '';
-    const legend = `<div class="rank-legend" aria-label="Обозначения текущих позиций"><span>Текущие позиции:</span><span><i class="rank-key rank-top3" aria-hidden="true"></i>Топ-3</span><span><i class="rank-key rank-top10" aria-hidden="true"></i>4–10</span><span><i class="rank-key rank-top30" aria-hidden="true"></i>11–30</span><span><i class="rank-key rank-other" aria-hidden="true"></i>31 и ниже</span></div>`;
+    const legend = `<div class="rank-legend" aria-label="Обозначения текущих позиций"><span>Текущие позиции:</span><span><i class="rank-key rank-top3" aria-hidden="true"></i>Топ-3</span><span><i class="rank-key rank-top10" aria-hidden="true"></i>4–10</span><span><i class="rank-key rank-top30" aria-hidden="true"></i>11–30</span><span><i class="rank-key rank-other" aria-hidden="true"></i>101 — вне топ-30</span></div>`;
     const download = monthly ? '' : '<div class="ranking-downloads"><button id="export-positions" class="button-secondary" type="button">Скачать позиции</button></div>';
-    return `<section class="queries-card surface"><div class="section-heading"><h2>Позиции запросов</h2>${download}</div><div class="table-filters"><div class="filter-field search"><label for="query-search">Найти запрос</label><input id="query-search" type="search" placeholder="${monthly ? 'Например, линзы' : 'Например, подбор контактных линз'}" value="${esc(state.filters.search)}"></div>${cohortFilter}<div class="filter-field direction"><label for="direction-filter">Направление</label><div class="select-wrap"><select id="direction-filter"><option value="">Все направления</option>${directions.map(d => `<option value="${esc(d)}">${esc(d)}</option>`).join('')}</select>${icon('chevron')}</div></div>${!archive && view.before ? `<div class="filter-field trend"><label for="trend-filter">Динамика за месяц</label><div class="select-wrap"><select id="trend-filter">${[['all','Все изменения'],['up','Рост'],['down','Снижение'],['same','Без изменений']].map(([v,label]) => `<option value="${v}">${label}</option>`).join('')}</select>${icon('chevron')}</div></div>` : ''}</div>${cohortHint}${legend}<div class="mobile-engine" role="group" aria-label="Поисковик в таблице"><button type="button" data-engine="yandex" aria-pressed="${state.engine === 'yandex'}">Яндекс</button><button type="button" data-engine="google" aria-pressed="${state.engine === 'google'}">Google</button></div><p class="table-scroll-hint">Проведите по таблице влево, чтобы увидеть текущие позиции.</p><div class="table-scroll" id="positions-wrap" data-engine="${state.engine}" role="region" tabindex="0" aria-label="Позиции запросов"><table class="positions-table snapshot-positions" style="--rank-columns:${counts.yandex + counts.google};--yandex-columns:${counts.yandex};--google-columns:${counts.google}"><caption class="sr-only">Позиции запросов за ${esc(M.monthLabel(state.month).toLowerCase())}</caption><colgroup><col class="query-col">${columns}</colgroup><thead><tr><th id="query-heading" rowspan="2" scope="col" class="query-heading">Запрос</th><th id="engine-yandex" colspan="${counts.yandex}" scope="colgroup" class="engine-yandex engine-title engine-start">Яндекс</th><th id="engine-google" colspan="${counts.google}" scope="colgroup" class="engine-google engine-title engine-start">Google</th></tr><tr>${M.ENGINES.map(heading).join('')}</tr></thead><tbody id="query-rows"></tbody></table></div><p id="query-empty" class="query-empty" hidden>Запросы не найдены. Измените поиск или фильтры.</p><div class="table-footer"><span id="query-count" role="status" aria-live="polite"></span><button type="button" class="button-secondary" id="show-more">Показать ещё 25</button></div></section>`;
+    return `<section class="queries-card surface"><div class="section-heading"><h2>Позиции запросов</h2>${download}</div><div class="table-filters"><div class="filter-field search"><label for="query-search">Найти запрос</label><input id="query-search" type="search" placeholder="${monthly ? 'Например, линзы' : 'Например, подбор контактных линз'}" value="${esc(state.filters.search)}"></div>${cohortFilter}<div class="filter-field direction"><label for="direction-filter">Направление</label><div class="select-wrap"><select id="direction-filter"><option value="">Все направления</option>${directions.map(d => `<option value="${esc(d)}">${esc(d)}</option>`).join('')}</select>${icon('chevron')}</div></div>${!archive && view.before ? `<div class="filter-field trend"><label for="trend-filter">Динамика позиций</label><div class="select-wrap"><select id="trend-filter">${[['all','Все изменения'],['up','Рост'],['down','Снижение'],['same','Без изменений']].map(([v,label]) => `<option value="${v}">${label}</option>`).join('')}</select>${icon('chevron')}</div></div>` : ''}</div>${cohortHint}${legend}<div class="mobile-engine" role="group" aria-label="Поисковик в таблице"><button type="button" data-engine="yandex" aria-pressed="${state.engine === 'yandex'}">Яндекс</button><button type="button" data-engine="google" aria-pressed="${state.engine === 'google'}">Google</button></div><p class="table-scroll-hint">Проведите по таблице влево, чтобы увидеть текущие позиции.</p><div class="table-scroll" id="positions-wrap" data-engine="${state.engine}" role="region" tabindex="0" aria-label="Позиции запросов"><table class="positions-table snapshot-positions" style="--rank-columns:${counts.yandex + counts.google};--yandex-columns:${counts.yandex};--google-columns:${counts.google}"><caption class="sr-only">Позиции запросов за ${esc(M.monthLabel(state.month).toLowerCase())}</caption><colgroup><col class="query-col">${columns}</colgroup><thead><tr><th id="query-heading" rowspan="2" scope="col" class="query-heading">Запрос</th><th id="engine-yandex" colspan="${counts.yandex}" scope="colgroup" class="engine-yandex engine-title engine-start">Яндекс</th><th id="engine-google" colspan="${counts.google}" scope="colgroup" class="engine-google engine-title engine-start">Google</th></tr><tr>${M.ENGINES.map(heading).join('')}</tr></thead><tbody id="query-rows"></tbody></table></div><p id="query-empty" class="query-empty" hidden>Запросы не найдены. Измените поиск или фильтры.</p><div class="table-footer"><span id="query-count" role="status" aria-live="polite"></span><button type="button" class="button-secondary" id="show-more">Показать ещё 25</button></div></section>`;
   }
   function renderQueries() {
     if (!$('query-rows')) return;
@@ -355,8 +444,11 @@
     let intro = introBody && !report.archive ? `<div class="results-intro">${introBody}</div>` : introBody;
     if (report.conclusions.length) intro += '<p class="archive-conclusion-title">Выводы</p>' + report.conclusions.map(paragraphsHTML).join('');
     const heading = `<div class="results-heading"><h2>Результаты за ${M.monthLabel(state.month).toLowerCase()}</h2>${intro}</div>`;
-    const content = report.archive || view ? `<div id="ranking-summary">${report.resultLayout === 'monthly' ? '' : rankSummaryHTML()}</div>` + queryTableHTML() : pendingHTML('results');
-    return report.resultLayout === 'monthly' ? `<div class="monthly-results">${heading}${trafficHTML(report.traffic)}${content}</div>` : heading + content;
+    const monthly = report.resultLayout === 'monthly';
+    const content = report.archive || view ? `<div id="ranking-summary">${monthly ? '' : rankSummaryHTML()}</div>` : '';
+    const positions = report.archive || view ? queryTableHTML() : pendingHTML('results');
+    if (!monthly) return heading + content + positions;
+    return `<div class="monthly-results">${heading}${content}${trafficHTML(report.traffic)}${rechecksHTML()}${positions}</div>`;
   }
   function worksHTML() {
     if (!report.works.length) return pendingHTML('works');
@@ -523,7 +615,7 @@
   function monthlyPositionRecords(rows) {
     const records=[['ID','Запрос','Направление','Поисковик','Дата','Позиция в таблице','Исходная позиция','Есть замер','Статус','URL','Источник','Глубина проверки','Топвизор за текущую дату','XMLStock за текущую дату','Контроль первой страницы','Код региона XMLStock','Глубина Топвизора','Глубина XMLStock','Регион контрольной выдачи']];
     const saved = item => item?.status==='found' ? item.position : item?.status==='not_found' ? 'Не найден' : item?.status==='error' ? 'Ошибка' : '';
-    for (const row of rows) for (const engine of M.ENGINES) for (const role of ['start','before','after']) {
+    for (const row of rows) for (const engine of M.ENGINES) for (const role of snapshotRoles(engine)) {
       const item=row[engine].observations[role];
       const measured=item.status==='found' || item.status==='not_found';
       const display=measured ? item.value ?? 101 : '';
@@ -532,24 +624,24 @@
     return records;
   }
   document.addEventListener('click',event=>{if(event.target.closest('#export-positions'))exportPositions();});
-  function showVisitWeek(event) {
-    const point = event.target.closest?.('[data-visit-week]');
+  function showVisitPoint(event) {
+    const point = event.target.closest?.('[data-visit-point]');
     if (!point) return;
     const readout = $('visits-readout');
     const label = point.getAttribute('aria-label');
     if (readout.textContent !== label) readout.textContent = label;
-    for (const mark of point.closest('.weekly-figure').querySelectorAll('[data-visit-week]')) {
-      const current = mark.dataset.visitWeek === point.dataset.visitWeek;
+    for (const mark of point.closest('.weekly-figure').querySelectorAll('[data-visit-point]')) {
+      const current = mark.dataset.visitPoint === point.dataset.visitPoint;
       mark.classList.toggle('is-current',current);
       mark.setAttribute('tabindex',current?'0':'-1');
     }
   }
-  for (const type of ['pointerover','click','focusin']) document.addEventListener(type,showVisitWeek);
+  for (const type of ['pointerover','click','focusin']) document.addEventListener(type,showVisitPoint);
   document.addEventListener('keydown',event=>{
-    const point = event.target.closest?.('[data-visit-week]');
+    const point = event.target.closest?.('[data-visit-point]');
     if (!point || !['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
     event.preventDefault();
-    const points = [...point.parentElement.querySelectorAll('[data-visit-week]')];
+    const points = [...point.parentElement.querySelectorAll('[data-visit-point]')];
     const index = points.indexOf(point), last = points.length-1;
     const next = event.key === 'Home' ? 0 : event.key === 'End' ? last : Math.max(0,Math.min(last,index+(event.key==='ArrowRight'?1:-1)));
     points[next].focus();
