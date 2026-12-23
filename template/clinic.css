@@ -22,8 +22,13 @@
 .tabs button { min-height: 48px; padding: 10px 22px; font-size: 16px; }
 .monthly-results .results-heading { padding: 26px 0 0; margin-bottom: 22px; }
 .monthly-results .results-heading h2 { font-size: 26px; line-height: 1.3; }
-.monthly-results .results-heading .results-intro { margin-top: 12px; width: 100%; max-width: 98ch; }
-.monthly-results .results-heading .results-intro p { font-size: 15px; line-height: 1.6; }
+.monthly-results .results-heading .results-intro { margin-top: 12px; width: 100%; max-width: 76ch; }
+.monthly-results .results-heading .results-intro p { font-size: 15px; line-height: 1.6; text-wrap: pretty; }
+.monthly-results .results-heading .results-intro strong {
+  display: inline-block;
+  max-inline-size: 100%;
+  font-weight: 700;
+}
 .monthly-results .results-heading .results-intro p + p { margin-top: 6px; }
 .visibility-summary .rank-source { margin: 14px 0 0; font-size: 13px; color: var(--muted); line-height: 1.5; }
 @media (max-width: 720px) {
@@ -138,33 +143,27 @@
 .visibility-yandex h4{color:#a93021}
 .visibility-google h4{color:#1b5fbc}
 .visibility-metrics{
-  --visibility-share-width:40px;
-  --visibility-share-gap:6px;
-  --visibility-share-space:calc(var(--visibility-share-width) + var(--visibility-share-gap));
   width:100%;
   border-collapse:collapse;
   table-layout:fixed;
   font-variant-numeric:tabular-nums;
 }
-.visibility-metrics th,.visibility-metrics td{padding:8px 0;text-align:right;vertical-align:baseline;line-height:1.25;white-space:nowrap}
+.visibility-metrics th,.visibility-metrics td{padding:8px 0;text-align:center;vertical-align:baseline;line-height:1.25;white-space:nowrap}
 .visibility-metrics thead th{font-size:13px;color:var(--muted);font-weight:550;border-bottom:1px solid var(--line)}
-.visibility-metrics th:first-child{width:23%;text-align:left}
-.visibility-metrics thead th:nth-child(2){width:17%}
-.visibility-metrics thead th:nth-child(3){width:37%;padding-inline-end:var(--visibility-share-space)}
+.visibility-metrics th:first-child{width:24%;text-align:left}
+.visibility-metrics tr > :last-child{width:24%;text-align:right}
 .visibility-metrics tbody tr+tr{border-top:1px solid var(--line)}
 .visibility-metrics tbody th{font-size:15px;font-weight:600}
-.visibility-before{color:var(--muted);font-size:19px}
-.visibility-current strong{font-size:23px;letter-spacing:-.025em;font-weight:700}
-.visibility-current strong:only-child{margin-inline-end:var(--visibility-share-space)}
+.visibility-before,.visibility-current{font-size:22px}
+.visibility-before{color:var(--muted)}
+.visibility-current strong{font-weight:700}
 .visibility-metrics tr:has(.visibility-change.positive) .visibility-current strong{color:var(--positive)}
 .visibility-metrics tr:has(.visibility-change.negative) .visibility-current strong{color:var(--negative)}
 .visibility-share{
-  display:inline-block;
-  width:var(--visibility-share-width);
-  margin-inline-start:var(--visibility-share-gap);
+  display:block;
+  margin-top:2px;
   color:var(--muted);
-  font-size:12px;
-  text-align:right;
+  font-size:13px;
 }
 .visibility-change{color:var(--muted);font-size:15px;font-weight:650}
 @media(max-width:720px){
@@ -188,17 +187,16 @@
   .visits-estimate p{margin:0 auto 0 0}
   .visits-period{font-size:12px}
   .visits-metric{gap:6px}
-  .visibility-before{font-size:17px}
-  .visibility-current strong{font-size:21px}
+  .visibility-before,.visibility-current{font-size:20px}
   .weekly-figure-heading figcaption{font-size:13px}
   .weekly-period{display:block;margin-left:0;font-size:12px}
   .weekly-legend{font-size:12px;gap:9px}
   .weekly-readout{font-size:12px}
 }
 @media(max-width:360px){
-  .visibility-metrics { --visibility-share-width: 37px; --visibility-share-gap: 4px; }
-  .visibility-metrics thead th, .visibility-share { font-size: 11px; }
-  .visibility-current strong { font-size: 18px; }
+  .visibility-metrics thead th, .visibility-share { font-size: 12px; }
+  .visibility-metrics tbody th { font-size: 14px; }
+  .visibility-before,.visibility-current { font-size: 18px; }
   .daily-visits .weekly-legend { gap: 6px 8px; }
   .daily-visits .weekly-legend .visits-change { font-size: 12px; }
 }

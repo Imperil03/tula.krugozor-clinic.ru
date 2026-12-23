@@ -137,13 +137,19 @@
     }
     const engines = M.ENGINES.map(engine => {
       const name = engine === 'yandex' ? 'Яндекс' : 'Google';
+      const share = count => count === null || !stats[engine].total ? ''
+        : ` <span class="visibility-share">${number(count / stats[engine].total * 100)}%</span>`;
       const metrics = [10,3].map(top => {
         const {before,after} = stats[engine]['top'+top];
         const change = before === null ? null : after - before;
         const sign = change > 0 ? '+' : change < 0 ? '−' : '';
         const mood = change > 0 ? 'positive' : change < 0 ? 'negative' : 'neutral';
-        const share = total ? `<span class="visibility-share">${number(after / total * 100)}%</span>` : '';
-        return `<tr><th scope="row">Топ-${top}</th><td class="visibility-before">${before === null ? '—' : number(before)}</td><td class="visibility-current"><strong>${total ? number(after) : '—'}</strong>${share}</td><td class="visibility-change ${mood}">${change === null ? '—' : sign + number(Math.abs(change))}</td></tr>`;
+        return `<tr>
+          <th scope="row">Топ-${top}</th>
+          <td class="visibility-before">${before === null ? '—' : number(before)}${share(before)}</td>
+          <td class="visibility-current"><strong>${stats[engine].total ? number(after) : '—'}</strong>${share(after)}</td>
+          <td class="visibility-change ${mood}">${change === null ? '—' : sign + number(Math.abs(change))}</td>
+        </tr>`;
       }).join('');
       const beforeDate = view.before ? dateLabel(snapshotDate(view.before,engine)).slice(0,5) : 'Было';
       const afterDate = dateLabel(snapshotDate(view.after,engine)).slice(0,5);
