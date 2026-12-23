@@ -9,7 +9,36 @@
 .comparison-grid.has-images .comparison-screenshot img{width:auto;max-width:100%;height:auto;max-height:260px;object-fit:contain}
 @media(max-width:600px){.comparison-grid.has-images .comparison-screenshot img{max-height:240px}}
 
-.monthly-results .results-heading{margin-bottom:24px}
+.report-shell { padding-top: 28px; }
+.report-header { padding: 22px 30px; gap: 24px; }
+.report-heading h1 {
+  font-size: clamp(26px, 2.4vw, 32px);
+  line-height: 1.25;
+  max-width: none;
+  text-wrap: balance;
+}
+.report-heading h1 span { white-space: nowrap; }
+.report-nav { margin-top: 20px; }
+.tabs button { min-height: 48px; padding: 10px 22px; font-size: 16px; }
+.monthly-results .results-heading { padding: 26px 0 0; margin-bottom: 22px; }
+.monthly-results .results-heading h2 { font-size: 26px; line-height: 1.3; }
+.monthly-results .results-heading .results-intro { margin-top: 12px; width: 100%; max-width: 98ch; }
+.monthly-results .results-heading .results-intro p { font-size: 15px; line-height: 1.6; }
+.monthly-results .results-heading .results-intro p + p { margin-top: 6px; }
+.visibility-summary .rank-source { margin: 14px 0 0; font-size: 13px; color: var(--muted); line-height: 1.5; }
+@media (max-width: 720px) {
+  .report-shell { padding-top: 16px; }
+  .report-header { gap: 14px; padding: 18px; }
+  .report-heading h1 { font-size: 22px; line-height: 1.3; }
+  .month-picker select { min-height: 44px; padding-block: 9px; }
+  .report-nav { margin-top: 14px; }
+  .report-nav .tabs { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .tabs button { padding-inline: 8px; font-size: 14px; min-height: 44px; }
+  .monthly-results .results-heading { padding-top: 20px; margin-bottom: 18px; }
+  .monthly-results .results-heading h2 { font-size: 20px; }
+  .monthly-results .results-heading .results-intro p { font-size: 14px; line-height: 1.55; }
+  .visibility-summary .rank-source { font-size: 12px; }
+}
 .monthly-results .results-heading h2:last-child{margin-bottom:0}
 .monthly-results .search-visits{--visits-line:#137973;--visits-forecast:#704bb0;min-width:0;padding:26px 30px 18px;margin-bottom:26px}
 .visits-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
@@ -51,6 +80,12 @@
 .daily-visits {
   --previous-line: #7665a0;
 }
+.daily-visits .visits-heading { align-items: center; flex-wrap: wrap; gap: 12px 24px; }
+.daily-visits .visits-heading h3 { margin: 0; }
+.daily-visits .weekly-legend { align-items: baseline; flex-wrap: wrap; gap: 10px 22px; }
+.daily-visits .weekly-legend strong { color: var(--ink); font-size: 19px; font-weight: 600; }
+.daily-visits .weekly-figure { position: relative; padding-top: 0; border: 0; margin-top: 14px; }
+.daily-visits .traffic-current { stroke-width: 2.5px; }
 .daily-visits .weekly-legend .previous-key {
   border-color: var(--previous-line);
   border-top-style: dashed;
@@ -69,39 +104,29 @@
 }
 .daily-mark:focus { outline: none; }
 .daily-mark:focus-visible .traffic-guide { opacity: 1; stroke-width: 2; }
-.daily-visits .weekly-figure { overflow: hidden; }
-.daily-visits .weekly-readout { font-variant-numeric: tabular-nums; }
-.daily-visits .traffic-note { margin: 12px 0 0; line-height: 1.6; font-size: 14px; }
-.daily-visits .visits-change { font-size: 16px; }
-.monthly-results .position-rechecks {
-  margin-bottom: 26px;
-  padding: 20px 30px;
-  min-width: 0;
-}
-.position-rechecks summary {
-  cursor: pointer;
+.daily-visits .visits-change { font-size: 15px; }
+.daily-tooltip {
+  position: absolute;
+  top: 8px;
+  z-index: 1;
+  min-width: 132px;
+  padding: 10px 14px;
   color: var(--ink);
-  line-height: 1.55;
-  font-size: 16px;
-  font-weight: 600;
+  background: var(--surface);
+  box-shadow: 0 4px 18px rgb(23 32 57 / 16%);
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.6;
+  pointer-events: none;
 }
-.position-rechecks summary::marker { color: var(--accent); }
-.position-rechecks p {
-  color: var(--muted);
-  line-height: 1.7;
-  font-size: 15px;
-  margin: 16px 0;
-}
-.position-rechecks h4 {
-  font-size: 16px;
-  line-height: 1.55;
-  margin: 22px 0 10px;
-}
-.position-rechecks .evidence-table { width: 100%; font-size: 14px; }
+.daily-tooltip span { display: flex; justify-content: space-between; gap: 12px; color: var(--muted); }
+.daily-tooltip b { color: var(--ink); }
 @media(max-width:720px){
-  .monthly-results .position-rechecks { padding: 15px 16px; margin-bottom: 18px; }
-  .position-rechecks summary { font-size: 15px; }
-  .daily-visits .visits-heading { display: grid; gap: 14px; }
+  .daily-visits .weekly-legend { display: grid; width: 100%; grid-template-columns: 1fr auto; gap: 6px 12px; }
+  .daily-visits .weekly-legend span { display: grid; grid-template-columns: 16px 1fr auto; }
+  .daily-visits .weekly-legend strong { font-size: 16px; }
+  .daily-visits .weekly-legend .visits-change { grid-column: 2; grid-row: 1 / 3; align-self: center; display: block; font-size: 14px; }
+  .daily-visits .weekly-figure { margin-top: 8px; }
 }
 .monthly-results .visibility-summary{padding:24px 30px;margin-bottom:26px}
 .visibility-heading{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px 16px;margin-bottom:20px}
@@ -170,6 +195,13 @@
   .weekly-legend{font-size:12px;gap:9px}
   .weekly-readout{font-size:12px}
 }
+@media(max-width:360px){
+  .visibility-metrics { --visibility-share-width: 37px; --visibility-share-gap: 4px; }
+  .visibility-metrics thead th, .visibility-share { font-size: 11px; }
+  .visibility-current strong { font-size: 18px; }
+  .daily-visits .weekly-legend { gap: 6px 8px; }
+  .daily-visits .weekly-legend .visits-change { font-size: 12px; }
+}
 
 .moscow-image-viewer{position:fixed;inset:0;margin:auto;padding:0;border:0;border-radius:12px;width:min(1280px,calc(100vw - 32px));height:calc(100dvh - 32px);max-width:calc(100vw - 32px);max-height:calc(100dvh - 32px);overflow:hidden;background:var(--surface,#fff);color:var(--ink)}
 .moscow-image-viewer[open]{display:flex;flex-direction:column}
@@ -214,7 +246,6 @@
 }
 
 /* November results: notes for saved selections and sorting by the current position. */
-.monthly-results .results-heading .results-intro { max-width: 84ch; }
 .monthly-results .cohort select { padding-inline: 14px 32px; }
 .monthly-results .cohort .select-wrap > svg { right: 9px; width: 16px; }
 @media (min-width: 1001px) {

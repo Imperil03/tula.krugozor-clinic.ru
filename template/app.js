@@ -130,8 +130,10 @@
       caption = `Стартовый замер от ${dateLabel(view.after.date)}. Запросов в выборке — ${number(total)}.`;
     }
     if (stats.yandex.comparable) {
-      const coverage = total === selectionSize ? number(total) : `${number(total)} из ${number(selectionSize)}`;
-      caption = `${dateLabel(view.before.date)} и ${dateLabel(view.after.date)} · Запросов с обоими замерами — ${coverage}`;
+      const form = new Intl.PluralRules('ru').select(total);
+      const unit = {one:'запрос', few:'запроса'}[form] || 'запросов';
+      const coverage = total === selectionSize ? `${number(total)} ${unit}` : `${number(total)} из ${number(selectionSize)}`;
+      caption = `${view.after.region} · Смартфоны · ${coverage}`;
     }
     const engines = M.ENGINES.map(engine => {
       const name = engine === 'yandex' ? 'Яндекс' : 'Google';
@@ -143,9 +145,13 @@
         const share = total ? `<span class="visibility-share">${number(after / total * 100)}%</span>` : '';
         return `<tr><th scope="row">Топ-${top}</th><td class="visibility-before">${before === null ? '—' : number(before)}</td><td class="visibility-current"><strong>${total ? number(after) : '—'}</strong>${share}</td><td class="visibility-change ${mood}">${change === null ? '—' : sign + number(Math.abs(change))}</td></tr>`;
       }).join('');
-      return `<section class="visibility-engine visibility-${engine}" aria-labelledby="visibility-${engine}"><h4 id="visibility-${engine}">${name}</h4><table class="visibility-metrics"><thead><tr><th scope="col"><span class="sr-only">Позиции</span></th><th scope="col">Было</th><th scope="col">Стало</th><th scope="col">Разница</th></tr></thead><tbody>${metrics}</tbody></table></section>`;
+      const beforeDate = view.before ? dateLabel(snapshotDate(view.before,engine)).slice(0,5) : 'Было';
+      const afterDate = dateLabel(snapshotDate(view.after,engine)).slice(0,5);
+      return `<section class="visibility-engine visibility-${engine}" aria-labelledby="visibility-${engine}"><h4 id="visibility-${engine}">${name}</h4><table class="visibility-metrics"><thead><tr><th scope="col"><span class="sr-only">Позиции</span></th><th scope="col">${beforeDate}</th><th scope="col">${afterDate}</th><th scope="col">Разница</th></tr></thead><tbody>${metrics}</tbody></table></section>`;
     }).join('');
-    return `<section class="visibility-summary surface" aria-labelledby="visibility-heading"><div class="visibility-heading"><h3 id="visibility-heading">Запросы в топе</h3><p>${esc(caption)}</p></div><div class="visibility-engines">${engines}</div></section>`;
+    const note = report.rankings.sourceNote && total === view.rows.length
+      ? `<p class="rank-source">${esc(report.rankings.sourceNote)}</p>` : '';
+    return `<section class="visibility-summary surface" aria-labelledby="visibility-heading"><div class="visibility-heading"><h3 id="visibility-heading">Запросы в топе</h3><p>${esc(caption)}</p></div><div class="visibility-engines">${engines}</div>${note}</section>`;
   }
   function rankCharts() {
     const archive = report.archive;
@@ -208,24 +214,23 @@
     const {daily, period, comparisonPeriod, previousVisits, visits} = traffic;
     const previousLabel = M.monthLabel(comparisonPeriod.from.slice(0,7), false);
     const currentLabel = M.monthLabel(period.from.slice(0,7), false);
-    const totals = {current:0, previous:0};
-    const days = daily.current.map((value,i) => {
-      totals.current += value;
-      totals.previous += daily.previous[i];
-      return {day:i+1, ...totals};
-    });
+    const days = daily.current.map((current,i) => ({
+      day: Number(period.from.slice(-2)) + i, current, previous: daily.previous[i]
+    }));
     const difference = visits - previousVisits;
     const sign = difference > 0 ? '+' : difference < 0 ? '−' : '';
     const percent = previousVisits ? ` (${sign}${number(Math.abs(difference / previousVisits * 100))}%)` : '';
     const mood = difference > 0 ? 'positive' : difference < 0 ? 'negative' : '';
-    const readout = item => `${item.day}-е число · ${previousLabel} — ${number(item.previous)} · ${currentLabel} — ${number(item.current)}`;
+    const readout = item => `День ${item.day}. ${previousLabel} — ${number(item.previous)}, ${currentLabel} — ${number(item.current)}`;
     const chart = (variant, width, height) => {
       const last = days.length-1, left = 36, right = width-15, top = 20, bottom = height-32;
-      const maximum = Math.max(visits, previousVisits, 1);
-      const step = Math.ceil(maximum/5/10)*10;
+      const maximum = Math.max(1,...daily.current,...daily.previous);
+      const unit = 10 ** Math.floor(Math.log10(maximum / 5));
+      const step = [1,2,2.5,5,10].map(value=>value*unit).find(value=>value>=maximum/5);
+      const intervals = Math.ceil(maximum / step);
       const x = i => +(left+(right-left)*i/Math.max(last,1)).toFixed(1);
-      const y = n => +(bottom-(bottom-top)*n/(step*5)).toFixed(1);
-      const grid = Array.from({length:6}, (_,i) => `
+      const y = n => +(bottom-(bottom-top)*n/(step*intervals)).toFixed(1);
+      const grid = Array.from({length:intervals+1}, (_,i) => `
         <line class="weekly-gridline" x1="${left}" x2="${right}" y1="${y(step*i)}" y2="${y(step*i)}"/>
         <text x="${left-7}" y="${y(step*i)+4}" text-anchor="end">${number(step*i)}</text>`).join('');
       const lines = ['previous','current'].map(key => {
@@ -235,7 +240,7 @@
       const marks = days.map((d,i) => {
         const label = i===0 || i===last || (d.day%5===0 && last-i>2);
         const half = (right-left)/Math.max(last,1)/2;
-        return `<g class="weekly-mark daily-mark${i===last?' is-current':''}" tabindex="${i===last?0:-1}" data-visit-point="${i}" aria-label="${esc(readout(d))}">
+        return `<g class="weekly-mark daily-mark" tabindex="${i===0?0:-1}" data-visit-point="${i}" data-previous="${d.previous}" data-current="${d.current}" data-day="${d.day}" aria-label="${esc(readout(d))}">
           ${label?`<text x="${x(i)}" y="${height-10}" text-anchor="middle">${d.day}</text>`:''}
           <line class="traffic-guide" x1="${x(i)}" x2="${x(i)}" y1="${top}" y2="${bottom}"/>
           <circle class="weekly-dot previous-dot" cx="${x(i)}" cy="${y(d.previous)}" r="3"/>
@@ -243,22 +248,25 @@
           <rect class="weekly-hit" x="${x(i)-half}" y="${top-6}" width="${2*half+0.1}" height="${bottom-top+14}"/>
         </g>`;
       }).join('');
-      return `<svg class="weekly-chart weekly-chart-${variant}" viewBox="0 0 ${width} ${height}" role="group" aria-label="Визиты из поиска с начала месяца по дням">${grid}${lines}${marks}</svg>`;
+      return `<svg class="weekly-chart weekly-chart-${variant}" viewBox="0 0 ${width} ${height}" role="group" aria-label="Визиты из поиска за каждый день">${grid}${lines}${marks}</svg>`;
     };
     return `<section class="surface search-visits daily-visits" aria-labelledby="search-visits-heading">
       <div class="visits-heading">
-        <div><h3 id="search-visits-heading">Визиты из поиска</h3>
-          <p class="visits-period">${periodLabel(comparisonPeriod)} и ${periodLabel(period)} · Яндекс Метрика</p>
-          <div class="visits-metric"><span class="visits-before">${number(previousVisits)}</span>${icon('arrow','visits-arrow')}<strong>${number(visits)}</strong>
-          <span class="visits-change ${mood}">${sign}${number(Math.abs(difference))}${percent}</span></div></div>
-        <div class="weekly-legend"><span><i class="previous-key"></i>${esc(previousLabel)}</span><span><i></i>${esc(currentLabel)}</span></div>
+        <h3 id="search-visits-heading">Визиты из поиска по дням</h3>
+        <div class="weekly-legend">
+          <span><i class="previous-key"></i>${periodLabel(comparisonPeriod)} <strong>${number(previousVisits)}</strong></span>
+          <span><i></i>${periodLabel(period)} <strong>${number(visits)}</strong></span>
+          <span class="visits-change ${mood}">${sign}${number(Math.abs(difference))}${percent}</span>
+        </div>
       </div>
       <figure class="weekly-figure">
-        <figcaption>Визиты с начала месяца по дням</figcaption>
         ${chart('desktop',1000,214)}${chart('mobile',320,190)}
-        <p id="visits-readout" class="weekly-readout" aria-live="polite">${esc(readout(days.at(-1)))}</p>
+        <div class="daily-tooltip" hidden aria-hidden="true">
+          <strong></strong>
+          <span>${esc(previousLabel)} <b data-previous-value></b></span>
+          <span>${esc(currentLabel)} <b data-current-value></b></span>
+        </div>
       </figure>
-      ${traffic.note ? `<p class="traffic-note">${esc(traffic.note)}</p>` : ''}
     </section>`;
   }
   function trafficHTML(traffic) {
@@ -283,7 +291,8 @@
       return `<span class="rank-value rank-out" data-rank-status="not_found" aria-label="${label}; условное обозначение 101" title="${label}; 101 — условное обозначение">101</span>`;
     }
     const numeric = Number(value), band = numeric > 0 && numeric <= 3 ? 'top3' : numeric <= 10 && numeric > 0 ? 'top10' : numeric <= 30 && numeric > 0 ? 'top30' : 'other';
-    return `<span class="rank-value rank-${band}">${archive ? esc(value) : number(value)}</span>`;
+    const source = observation.topvisor && observation.xmlstock ? ' title="Источник позиции — XMLStock"' : '';
+    return `<span class="rank-value rank-${band}"${source}>${archive ? esc(value) : number(value)}</span>`;
   }
   function deltaHTML(change) {
     const labels = {appeared:'Появился',lost:'За пределами',same:'Без изменений',no_data:'Не сравниваем',new:'Новый запрос'};
@@ -305,29 +314,6 @@
   function queryPopulation() {
     if (report.rankings?.defaultCohort) return view.rows;
     return report.archive ? report.archive.rows : state.filters.cohort === 'new' ? view.newRows : view.comparisonRows;
-  }
-  function rechecksHTML() {
-    if (!view?.before) return '';
-    const groups = M.ENGINES.map(engine => {
-      const rows = view.rows.filter(row => row[engine].observations.after.xmlstock);
-      if (!rows.length) return '';
-      const name = engine === 'yandex' ? 'Яндекс' : 'Google';
-      const found = rows.filter(r => r[engine].observations.after.xmlstock.status === 'found').length;
-      const cells = rows.map(row => {
-        const result = row[engine], check = result.observations.after.xmlstock;
-        const display = check.status === 'found' ? String(check.position) :
-          check.status === 'incomplete' ? `Сайт не найден среди ${check.depth} полученных результатов` : 'Вне топ-10';
-        return [row.query,String(result.before),result.after===null?'Вне топ-30':String(result.after),display];
-      });
-      const table = tableHTML({label:`Повторная проверка · ${name}`, mobileLayout:'figures',
-        columns:['Запрос',`Топвизор · ${dateLabel(view.before.date).slice(0,5)}`,`Топвизор · ${dateLabel(view.after.date).slice(0,5)}`,`XMLStock · ${dateLabel(view.after.date).slice(0,5)}`],rows:cells});
-      return `<h4>${name} · в первой десятке при перепроверке — ${found} из ${rows.length}</h4>${table}`;
-    }).join('');
-    if (!groups) return '';
-    return `<details class="surface position-rechecks"><summary>Повторная проверка позиций в Яндексе и Google</summary>
-      <p>${dateLabel(view.after.date)} перепроверили в XMLStock запросы, по которым сайт вышел из топ-10 по данным Топвизора. Выдача меняется в течение дня. Для расчёта динамики использованы оба замера Топвизора.</p>
-      ${groups}
-      ${report.rankings.brandNote ? `<p>${esc(report.rankings.brandNote)}</p>` : ''}</details>`;
   }
   function summaryPopulation(rows) {
     if (report.resultLayout === 'monthly' && view) return M.monthlyComparisonPopulation(rows,view.metaMatch);
@@ -448,7 +434,7 @@
     const content = report.archive || view ? `<div id="ranking-summary">${monthly ? '' : rankSummaryHTML()}</div>` : '';
     const positions = report.archive || view ? queryTableHTML() : pendingHTML('results');
     if (!monthly) return heading + content + positions;
-    return `<div class="monthly-results">${heading}${content}${trafficHTML(report.traffic)}${rechecksHTML()}${positions}</div>`;
+    return `<div class="monthly-results">${heading}${content}${trafficHTML(report.traffic)}${positions}</div>`;
   }
   function worksHTML() {
     if (!report.works.length) return pendingHTML('works');
@@ -619,7 +605,8 @@
       const item=row[engine].observations[role];
       const measured=item.status==='found' || item.status==='not_found';
       const display=measured ? item.value ?? 101 : '';
-      records.push([row.id,row.query,row.direction,engine==='yandex'?'Яндекс':'Google',item.checkedAt,display,item.value??'',measured?1:0,item.status,item.url||'',item.source||'',item.depth??'',saved(item.topvisor),saved(item.xmlstock),saved(item.control),item.regionCode||'',item.topvisor?.depth??'',item.xmlstock?.depth??'',item.control?.regionCode||'']);
+      const original = item.topvisor ? item.topvisor.position : item.value;
+      records.push([row.id,row.query,row.direction,engine==='yandex'?'Яндекс':'Google',item.checkedAt,display,original??'',measured?1:0,item.status,item.url||'',item.source||'',item.depth??'',saved(item.topvisor),saved(item.xmlstock),saved(item.control),item.regionCode||'',item.topvisor?.depth??'',item.xmlstock?.depth??'',item.control?.regionCode||'']);
     }
     return records;
   }
@@ -627,17 +614,43 @@
   function showVisitPoint(event) {
     const point = event.target.closest?.('[data-visit-point]');
     if (!point) return;
-    const readout = $('visits-readout');
-    const label = point.getAttribute('aria-label');
-    if (readout.textContent !== label) readout.textContent = label;
-    for (const mark of point.closest('.weekly-figure').querySelectorAll('[data-visit-point]')) {
+    const figure = point.closest('.weekly-figure');
+    const tip = figure.querySelector('.daily-tooltip');
+    if (tip) {
+      const box = figure.getBoundingClientRect();
+      const marker = point.querySelector('.weekly-hit').getBoundingClientRect();
+      const x = marker.left + marker.width/2 - box.left;
+      tip.querySelector('strong').textContent = `День ${point.dataset.day}`;
+      tip.querySelector('[data-previous-value]').textContent = point.dataset.previous;
+      tip.querySelector('[data-current-value]').textContent = point.dataset.current;
+      tip.hidden = false;
+      const left = x > box.width / 2 ? x - tip.offsetWidth - 12 : x + 12;
+      tip.style.left = `${Math.max(0,Math.min(left,box.width-tip.offsetWidth))}px`;
+    } else {
+      $('visits-readout').textContent = point.getAttribute('aria-label');
+    }
+    for (const mark of figure.querySelectorAll('[data-visit-point]')) {
       const current = mark.dataset.visitPoint === point.dataset.visitPoint;
       mark.classList.toggle('is-current',current);
       mark.setAttribute('tabindex',current?'0':'-1');
     }
   }
   for (const type of ['pointerover','click','focusin']) document.addEventListener(type,showVisitPoint);
+  function hideDailyPoint() {
+    const tip = document.querySelector('.daily-tooltip:not([hidden])');
+    if (!tip) return;
+    tip.hidden = true;
+    tip.closest('figure').querySelectorAll('.is-current').forEach(point => point.classList.remove('is-current'));
+  }
+  for (const type of ['pointerout','focusout']) document.addEventListener(type,event => {
+    const chart = event.target.closest?.('.daily-visits .weekly-chart');
+    if (chart && !chart.contains(event.relatedTarget)) hideDailyPoint();
+  });
+  document.addEventListener('pointerdown',event => {
+    if (!event.target.closest?.('.daily-mark')) hideDailyPoint();
+  });
   document.addEventListener('keydown',event=>{
+    if (event.key === 'Escape') hideDailyPoint();
     const point = event.target.closest?.('[data-visit-point]');
     if (!point || !['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
     event.preventDefault();
