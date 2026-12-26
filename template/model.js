@@ -244,6 +244,12 @@
           check(validSection, `${label}: неверный раздел работы.`);
           if (!validSection) continue;
           if (own(section,'title')) check(typeof section.title === 'string', `${label}: неверный заголовок раздела.`);
+          if (own(section,'pageComparison')) {
+            const pair = section.pageComparison;
+            check(Array.isArray(pair) && pair.length === 2 && pair.every(item =>
+              safeImageHref(item?.url) && safeImageHref(item.preview) && item.alt && item.label && item.quote &&
+              Number.isFinite(item.focusY) && item.focusY >= 0), label + ' — проверьте снимки страницы.');
+          }
           if (own(section,'afterText')) check(typeof section.afterText === 'string', `${label}: неверный текст после таблицы.`);
           if (own(section,'table')) {
             const table = section.table;

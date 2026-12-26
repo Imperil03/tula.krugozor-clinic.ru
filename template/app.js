@@ -51,11 +51,57 @@
   imageViewer.innerHTML = '<header class="moscow-image-viewer__toolbar"><h2 id="evidence-image-title" class="sr-only">Просмотр изображения</h2><button id="evidence-image-close" class="moscow-image-viewer__close" type="button" aria-label="Закрыть изображение"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg><span>Закрыть</span></button></header><div class="moscow-image-viewer__body" tabindex="0"><img id="evidence-image-full" alt="" decoding="async"></div>';
   dialog.append(imageViewer);
   const imageFull = $('evidence-image-full'), imageClose = $('evidence-image-close');
+  const imagePane = imageFull.parentElement;
+  const pageTools = document.createElement('div');
+  pageTools.className = 'page-shot-tools';
+  pageTools.hidden = true;
+  pageTools.innerHTML = '<button type="button" data-side="0">Было</button><button type="button" data-side="1">Стало</button><button type="button" data-jump>К описанию</button><button type="button" data-zoom aria-label="Исходный масштаб" aria-pressed="false">1:1</button>';
+  imageClose.before(pageTools);
+  const zoom = pageTools.querySelector('[data-zoom]');
+  let activePage = null;
+  function showDescription() {
+    if (!activePage || !imageFull.naturalWidth) return;
+    imagePane.scrollTop = Math.max(0, Number(activePage.dataset.focusY) * imageFull.clientWidth / imageFull.naturalWidth - 45);
+    imagePane.scrollLeft = 0;
+  }
+  function setPageShot(link, jump) {
+    const src = M.safeImageHref(link.getAttribute('href'));
+    if (!src) return;
+    activePage = link;
+    pageTools.hidden = !link.dataset.focusY;
+    imageViewer.classList.toggle('page-shot-view', !pageTools.hidden);
+    for (const button of pageTools.querySelectorAll('[data-side]')) {
+      button.setAttribute('aria-pressed', String(button.dataset.side === link.dataset.side));
+    }
+    imageFull.alt = link.querySelector('img')?.alt || '';
+    imageFull.onload = jump ? () => requestAnimationFrame(() => {
+      if (activePage === link) showDescription();
+    }) : null;
+    imageFull.src = src;
+    imagePane.scrollTop = imagePane.scrollLeft = 0;
+  }
+  pageTools.addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (!button || !activePage) return;
+    if (button.hasAttribute('data-side')) {
+      const other = activePage.closest('.page-shots').querySelectorAll('a')[Number(button.dataset.side)];
+      if (other && other !== activePage) setPageShot(other, imagePane.scrollTop > 0);
+    } else if (button === zoom) {
+      const offset = imagePane.scrollTop / (imageFull.clientWidth || 1);
+      zoom.setAttribute('aria-pressed', String(imagePane.classList.toggle('actual-size')));
+      imagePane.scrollTop = offset * imageFull.clientWidth;
+    } else if (imageFull.naturalWidth) showDescription();
+    else imageFull.onload = showDescription;
+  });
   let imageOpener = null, detailScrollBeforeImage = 0;
   function closeImageViewer(restoreFocus = true) {
     const opener = imageOpener;
     imageOpener = null;
     if (imageViewer.open) imageViewer.close();
+    activePage = null;
+    imageFull.onload = null;
+    imagePane.classList.remove('actual-size');
+    zoom.setAttribute('aria-pressed','false');
     imageFull.removeAttribute('src'); imageFull.alt = '';
     if (restoreFocus && dialog.open && opener?.isConnected && $('detail-body').contains(opener)) {
       $('detail-body').scrollTop = detailScrollBeforeImage;
@@ -67,11 +113,9 @@
     if (!source || !dialog.open) return false;
     imageOpener = link;
     detailScrollBeforeImage = $('detail-body').scrollTop;
-    imageFull.alt = link.querySelector('img')?.alt || '';
-    imageFull.src = source;
+    setPageShot(link, false);
     imageViewer.showModal();
-    imageViewer.querySelector('.moscow-image-viewer__body').scrollTop = 0;
-    imageClose.focus({preventScroll:true});
+    (pageTools.hidden ? imageClose : imagePane).focus({preventScroll:true});
     return true;
   }
   function readRoute() {
@@ -497,8 +541,17 @@
     const compact = example.compact === true ? ' work-code-comparison--compact' : '';
     return `<div class="work-code-comparison${compact}">${side('Было', example.before)}${side('Стало', example.after)}</div>`;
   }
+  function pageShotsHTML(items) {
+    if (!items || items.length !== 2 || !items.every(item => M.safeImageHref(item.url) && M.safeImageHref(item.preview))) return '';
+    return `<div class="page-shots">${items.map((item,i) => `
+      <a href="${esc(item.url)}" data-side="${i}" data-focus-y="${Number(item.focusY)}" aria-label="${esc(item.label)}. Открыть снимок всей страницы" target="_blank" rel="noopener noreferrer">
+        <span><strong>${esc(item.label)}</strong><span>Открыть целиком</span></span>
+        <img src="${esc(item.preview)}" alt="${esc(item.alt)}" width="1265" height="1020">
+        <span class="page-shot-quote">${esc(item.quote)}</span>
+      </a>`).join('')}</div>`;
+  }
   function sectionHTML(section, heading = 'h3') {
-    return `<section class="detail-section">${section.title?.trim() ? `<${heading}>${esc(section.title)}</${heading}>` : ''}${section.attachments?.length ? `<ul class="detail-links work-attachments">${section.attachments.map(file => `<li>${linkHTML(file)}</li>`).join('')}</ul>` : ''}${detailParagraphsHTML(section.text)}${codeComparisonHTML(section.codeComparison)}${section.bullets?.length ? `<ul>${section.bullets.map(b => `<li>${strongHTML(b)}</li>`).join('')}</ul>` : ''}${section.table ? tableHTML({...section.table,label:section.table.label || section.title || 'Таблица'},true) : ''}${detailParagraphsHTML(section.afterText)}${section.links?.length ? `<ul class="detail-links">${section.links.map(l => `<li>${linkHTML(l)}</li>`).join('')}</ul>` : ''}</section>`;
+    return `<section class="detail-section">${section.title?.trim() ? `<${heading}>${esc(section.title)}</${heading}>` : ''}${section.attachments?.length ? `<ul class="detail-links work-attachments">${section.attachments.map(file => `<li>${linkHTML(file)}</li>`).join('')}</ul>` : ''}${detailParagraphsHTML(section.text)}${pageShotsHTML(section.pageComparison)}${codeComparisonHTML(section.codeComparison)}${section.bullets?.length ? `<ul>${section.bullets.map(b => `<li>${strongHTML(b)}</li>`).join('')}</ul>` : ''}${section.table ? tableHTML({...section.table,label:section.table.label || section.title || 'Таблица'},true) : ''}${detailParagraphsHTML(section.afterText)}${section.links?.length ? `<ul class="detail-links">${section.links.map(l => `<li>${linkHTML(l)}</li>`).join('')}</ul>` : ''}</section>`;
   }
   function renderDetail() {
     const work = state.tab === 'works' && report.works.find(w => w.id === state.detail);
